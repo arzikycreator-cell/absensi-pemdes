@@ -2,7 +2,8 @@ const CACHE_NAME = "absensi-pemdes-v1";
 const ASSETS = [
   "/absensi-pemdes/",
   "/absensi-pemdes/index.html",
-  "/absensi-pemdes/manifest.json"
+  "/absensi-pemdes/manifest.json",
+  "/absensi-pemdes/icon.svg"
 ];
 
 self.addEventListener("install", event => {
