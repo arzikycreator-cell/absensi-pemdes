@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#082f63" />
   <title>Absensi Perangkat Desa — V2</title>
   <style>
     :root {
@@ -3406,5 +3408,43 @@
       }
     }
   </script>
+  <div id="popup-install-pwa" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;background:#082f63;color:#ffffff;padding:14px 16px;border-radius:16px;box-shadow:0 10px 25px rgba(8,47,99,0.3);z-index:1000;align-items:center;justify-content:space-between;gap:12px;">
+  <div style="font-size:13px;line-height:1.35;">
+    <strong>Instal Aplikasi Absensi</strong><br />
+    Tambahkan ke layar utama HP agar mudah dibuka.
+  </div>
+  <div style="display:flex;gap:8px;flex-shrink:0;">
+    <button id="btn-install-pwa" type="button" style="width:auto;margin:0;padding:9px 14px;background:#ffffff;color:#082f63;border-radius:10px;font-size:13px;">Instal</button>
+    <button id="btn-tutup-install-pwa" type="button" style="width:auto;margin:0;padding:9px 10px;background:rgba(255,255,255,0.18);color:#ffffff;border-radius:10px;font-size:13px;">Tutup</button>
+  </div>
+</div>
+
+<script>
+  let deferredInstallPrompt = null;
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    document.getElementById("popup-install-pwa").style.display = "flex";
+  });
+
+  document.getElementById("btn-install-pwa").addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    document.getElementById("popup-install-pwa").style.display = "none";
+  });
+
+  document.getElementById("btn-tutup-install-pwa").addEventListener("click", () => {
+    document.getElementById("popup-install-pwa").style.display = "none";
+  });
+</script>
 </body>
 </html>
