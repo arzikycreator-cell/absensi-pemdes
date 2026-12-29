@@ -1,0 +1,3410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absensi Perangkat Desa — V2</title>
+  <style>
+    :root {
+      --biru-utama: #082f63;
+      --biru-gelap: #062248;
+      --biru-aksen: #1d63ed;
+      --biru-muda: #e6eefb;
+      --hijau-teks: #15803d;
+      --hijau-bg: #dcfce7;
+      --merah-teks: #dc2626;
+      --merah-bg: #fee2e2;
+      --kuning-bg: #fbf0d9;
+      --kuning-teks: #8a5a14;
+      --latar: #f1f5f9;
+      --putih: #ffffff;
+      --teks: #0f172a;
+      --abu: #64748b;
+      --garis: #e2e8f0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--latar);
+      margin: 0;
+      padding: 20px;
+      color: var(--teks);
+    }
+
+    /* Halaman 1: Login */
+    .login-wrap {
+      max-width: 430px;
+      margin: 0 auto 20px;
+      background: var(--putih);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(8, 47, 99, 0.14);
+    }
+    .login-hero {
+      background: var(--biru-utama);
+      color: var(--putih);
+      text-align: center;
+      padding: 32px 24px 54px;
+    }
+    .logo-absensi {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      background: #ffffff;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    .logo-absensi svg {
+      width: 66px;
+      height: 66px;
+      display: block;
+    }
+    .login-hero h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    .login-hero p {
+      margin: 0;
+      font-size: 13px;
+      color: #dbeafe;
+    }
+    .login-kartu {
+      background: var(--putih);
+      margin: -30px 18px 0;
+      padding: 22px 20px 16px;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .input-canva {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: var(--teks);
+      padding: 11px 13px;
+      border-radius: 10px;
+    }
+    .input-canva:focus {
+      outline: none;
+      border-color: var(--biru-utama);
+      background: #ffffff;
+    }
+    .btn-masuk-canva {
+      background: var(--biru-utama);
+      color: #ffffff;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 15px;
+      margin-top: 16px;
+    }
+    .btn-masuk-canva:hover {
+      background: var(--biru-gelap);
+    }
+    .btn-link-sandi {
+      background: transparent;
+      color: var(--biru-aksen);
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 8px;
+      padding: 6px;
+      text-decoration: underline;
+    }
+    .btn-link-sandi:hover {
+      background: transparent;
+      color: var(--biru-utama);
+    }
+    .jam-kerja-box {
+      background: var(--biru-muda);
+      margin: 18px 24px 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      text-align: center;
+    }
+    .jam-kerja-box .judul-jam {
+      font-weight: bold;
+      font-size: 14px;
+      color: var(--biru-utama);
+      margin-bottom: 6px;
+    }
+    .jam-kerja-box .isi-jam {
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .footer-desa {
+      text-align: center;
+      font-size: 12px;
+      color: var(--abu);
+      padding: 10px 16px 20px;
+    }
+
+    /* Halaman 2: Beranda Pemdes */
+    .beranda-wrap {
+      max-width: 440px;
+      margin: 0 auto 20px;
+      background: #f8fafc;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+    .beranda-header {
+      background: var(--biru-utama);
+      color: var(--putih);
+      padding: 22px 20px 52px;
+    }
+    .beranda-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .sapaan-kecil {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    .nama-pemdes {
+      margin: 0;
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+    .sub-pemdes {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #dbeafe;
+    }
+    .lencana-bulan {
+      background: var(--biru-aksen);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .beranda-body {
+      padding: 0 16px 14px;
+    }
+    .kartu-progres {
+      background: var(--putih);
+      margin-top: -34px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+    .progres-label {
+      font-size: 12px;
+      color: var(--abu);
+      font-weight: bold;
+    }
+    .progres-angka-baris {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      gap: 8px;
+    }
+    .progres-angka {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--biru-utama);
+    }
+    .pil-persen {
+      background: var(--hijau-bg);
+      color: var(--hijau-teks);
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .track-progres {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .isi-progres {
+      height: 100%;
+      width: 0%;
+      background: var(--biru-utama);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .catatan-target {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--abu);
+    }
+    .aksi-utama-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn-aksi-gps {
+      background: var(--biru-utama);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 10px;
+      margin-top: 0;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    .btn-aksi-gps:hover {
+      background: var(--biru-gelap);
+    }
+    .btn-aksi-izin {
+      background: var(--putih);
+      color: var(--biru-utama);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 10px;
+      margin-top: 0;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    .btn-aksi-izin:hover {
+      background: #f8fafc;
+    }
+    .kartu-verif {
+      background: var(--putih);
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .ikon-ceklis {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--hijau-bg);
+      color: var(--hijau-teks);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .verif-kecil {
+      font-size: 11px;
+      color: var(--abu);
+    }
+    .verif-teks {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--hijau-teks);
+      margin-top: 1px;
+    }
+    .kartu-peringatan-tutup {
+      background: var(--kuning-bg);
+      color: var(--kuning-teks);
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      text-align: center;
+    }
+    .kartu-peringatan-tutup .judul-tutup {
+      font-weight: bold;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    .kartu-peringatan-tutup .isi-tutup {
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .ringkasan-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 8px;
+      gap: 8px;
+    }
+    .judul-ringkasan {
+      margin: 0;
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--teks);
+    }
+    .btn-ubah-sandi-kecil {
+      background: var(--biru-muda);
+      color: var(--biru-utama);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-top: 0;
+      width: auto;
+      font-size: 12px;
+    }
+    .btn-ubah-sandi-kecil:hover {
+      background: #dbeafe;
+    }
+    .ringkasan-kompak {
+      background: var(--putih);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      border: 1px solid var(--garis);
+    }
+    .ringkasan-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .kotak-stat {
+      background: #f8fafc;
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid #eef2f6;
+    }
+    .kotak-stat.kurang-box {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+    .angka-stat {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--teks);
+      line-height: 1.2;
+    }
+    .angka-stat.hijau {
+      color: var(--hijau-teks);
+    }
+    .angka-stat.merah {
+      color: var(--merah-teks);
+    }
+    .label-stat {
+      font-size: 11px;
+      color: var(--abu);
+      margin-top: 2px;
+    }
+    .baris-denda-ringkas {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--garis);
+      font-size: 12px;
+    }
+    .sub-denda {
+      color: var(--merah-teks);
+      font-weight: bold;
+    }
+    .aksi-bawah-kecil {
+      margin-top: 12px;
+    }
+    .nav-bawah-canva {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--putih);
+      border-top: 1px solid var(--garis);
+      padding: 10px 16px;
+      gap: 10px;
+    }
+    .nav-bawah-canva.tiga-tab {
+      grid-template-columns: 1fr 1fr 1fr;
+      padding: 10px 10px;
+      gap: 6px;
+    }
+    .btn-nav-tab {
+      background: transparent;
+      color: var(--abu);
+      margin-top: 0;
+      padding: 10px 8px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .btn-nav-tab.aktif {
+      background: #e2e8f0;
+      color: var(--teks);
+    }
+
+    /* Halaman 3: Absensi Pemdes */
+    .gps-wrap {
+      max-width: 440px;
+      margin: 0 auto 20px;
+      background: #f8fafc;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+    .gps-header {
+      background: var(--biru-utama);
+      color: var(--putih);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-kembali-bulat {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 18px;
+      margin-top: 0;
+      padding: 0;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-kembali-bulat:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+    .gps-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #ffffff;
+    }
+    .gps-body {
+      padding: 18px;
+    }
+    .peta-radius-box {
+      background: #e2eaf6;
+      border-radius: 20px;
+      padding: 18px 14px;
+      position: relative;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .lingkaran-luar-70 {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .lingkaran-dalam-35 {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .titik-kantor {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--biru-utama);
+    }
+    .titik-user {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #16a34a;
+      border: 2px solid #ffffff;
+      position: absolute;
+      bottom: 24px;
+      right: 26px;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .titik-user.luar {
+      background: var(--merah-teks);
+    }
+    .label-35m {
+      position: absolute;
+      top: 32px;
+      right: 36px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #1e293b;
+    }
+    .label-70m {
+      position: absolute;
+      bottom: 26px;
+      right: 34px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #1e293b;
+    }
+    .jarak-baris {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+    }
+    .jarak-kecil {
+      font-size: 13px;
+      color: var(--abu);
+    }
+    .jarak-besar {
+      font-size: 32px;
+      font-weight: bold;
+      color: var(--biru-utama);
+      margin-top: 2px;
+    }
+    .pil-status-gps {
+      background: var(--hijau-bg);
+      color: var(--hijau-teks);
+      font-size: 13px;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pil-status-gps.luar {
+      background: var(--merah-bg);
+      color: var(--merah-teks);
+    }
+    .aturan-waktu-box {
+      margin-top: 16px;
+    }
+    .aturan-waktu-box .judul-aturan {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--teks);
+      margin-bottom: 8px;
+    }
+    .aturan-waktu-box .baris-waktu {
+      font-size: 14px;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+    .aturan-waktu-box .catatan-wajib {
+      font-size: 13px;
+      color: var(--abu);
+      margin-top: 4px;
+    }
+    .btn-absen-masuk {
+      background: var(--biru-utama);
+      color: #ffffff;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15px;
+      margin-top: 16px;
+    }
+    .btn-absen-masuk:hover {
+      background: var(--biru-gelap);
+    }
+    .btn-absen-pulang {
+      background: #e6eefb;
+      color: var(--biru-utama);
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+    .btn-absen-pulang:hover {
+      background: #d5e3fa;
+    }
+    .catatan-hari-box {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--garis);
+    }
+    .catatan-hari-box .judul-catatan {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--teks);
+      margin-bottom: 10px;
+    }
+    .baris-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      padding: 5px 0;
+    }
+    .meta-kiri {
+      color: var(--abu);
+    }
+    .meta-kanan {
+      font-weight: bold;
+      color: var(--teks);
+      text-align: right;
+    }
+
+    /* Halaman 4: Pengajuan Izin & Cuti */
+    .izin-wrap {
+      max-width: 440px;
+      margin: 0 auto 20px;
+      background: #f8fafc;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+    .izin-header {
+      background: var(--biru-utama);
+      color: var(--putih);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .izin-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #ffffff;
+    }
+    .izin-body {
+      padding: 18px;
+    }
+    .segmented-jenis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 999px;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .btn-seg {
+      background: transparent;
+      color: var(--abu);
+      margin-top: 0;
+      padding: 10px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .btn-seg.aktif {
+      background: var(--biru-utama);
+      color: #ffffff;
+    }
+    .input-izin-canva {
+      background: #eef2f6;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--teks);
+    }
+    .input-izin-canva:focus {
+      outline: none;
+      border-color: var(--biru-utama);
+      background: #ffffff;
+    }
+    .btn-kirim-canva {
+      background: var(--biru-utama);
+      color: #ffffff;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15px;
+      margin-top: 16px;
+    }
+    .btn-kirim-canva:hover {
+      background: var(--biru-gelap);
+    }
+    .info-aturan-biru {
+      background: var(--biru-muda);
+      color: #1e3a8a;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .judul-riwayat-canva {
+      margin: 20px 0 12px;
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--teks);
+    }
+    .kartu-riwayat-item {
+      background: var(--putih);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .riwayat-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .pil-jenis {
+      background: var(--biru-muda);
+      color: var(--biru-utama);
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .pil-jenis.cuti {
+      background: var(--hijau-bg);
+      color: var(--hijau-teks);
+    }
+    .riwayat-tanggal {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--teks);
+    }
+    .riwayat-alasan {
+      font-size: 13px;
+      color: var(--abu);
+      margin-bottom: 6px;
+    }
+    .riwayat-status.diterima {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--hijau-teks);
+    }
+    .riwayat-status.ditolak {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--merah-teks);
+    }
+    .riwayat-status.menunggu {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--kuning-teks);
+    }
+
+    /* Halaman 5, 6 & 7: Admin */
+    .admin-canva-wrap {
+      max-width: 500px;
+      margin: 0 auto 20px;
+      background: #f8fafc;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+    .admin-canva-header {
+      background: var(--biru-utama);
+      color: var(--putih);
+      padding: 22px 20px 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .admin-canva-header h2 {
+      margin: 0;
+      font-size: 21px;
+      color: #ffffff;
+    }
+    .admin-canva-header .sub-admin {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .pil-admin-putih {
+      background: var(--putih);
+      color: var(--biru-utama);
+      font-size: 12px;
+      font-weight: bold;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .admin-canva-body {
+      padding: 0 16px 16px;
+    }
+    .tiga-ringkasan {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: -28px;
+    }
+    .kartu-tiga-stat {
+      background: var(--putih);
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .kartu-tiga-stat .angka {
+      font-size: 24px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+    .kartu-tiga-stat .angka.kuning {
+      color: #a16207;
+    }
+    .kartu-tiga-stat .angka.hijau {
+      color: var(--hijau-teks);
+    }
+    .kartu-tiga-stat .angka.merah {
+      color: var(--merah-teks);
+    }
+    .kartu-tiga-stat .angka.biru {
+      color: var(--biru-utama);
+    }
+    .kartu-tiga-stat .label {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--abu);
+    }
+    .judul-seksi-canva {
+      margin: 18px 0 10px;
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--teks);
+    }
+    .kartu-verif-canva {
+      background: var(--putih);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .verif-baris-atas {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .nama-pemohon {
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--teks);
+    }
+    .jabatan-pemohon {
+      font-size: 13px;
+      color: var(--abu);
+      margin-top: 2px;
+    }
+    .tanggal-pengajuan-tebal {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--biru-utama);
+    }
+    .alasan-pengajuan-teks {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .catatan-kedudukan-box {
+      background: #e9eff8;
+      color: #334155;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .input-catatan-canva {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .tombol-verif-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn-terima-canva {
+      background: var(--biru-utama);
+      color: #ffffff;
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 0;
+      font-size: 14px;
+    }
+    .btn-terima-canva:hover {
+      background: var(--biru-gelap);
+    }
+    .btn-tolak-canva {
+      background: #fdecec;
+      color: var(--merah-teks);
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 0;
+      font-size: 14px;
+    }
+    .btn-tolak-canva:hover {
+      background: #fbd5d5;
+    }
+    .filter-periode-kartu {
+      background: var(--putih);
+      margin-top: -28px;
+      padding: 10px;
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .select-periode-canva {
+      border: none;
+      background: transparent;
+      font-weight: bold;
+      color: var(--teks);
+      font-size: 14px;
+      padding: 8px 10px;
+    }
+    .btn-tampilkan-canva {
+      background: var(--biru-aksen);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-top: 0;
+      font-size: 13px;
+      width: auto;
+    }
+    .btn-tampilkan-canva:hover {
+      background: #1551c7;
+    }
+    .tabel-rekap-wrap {
+      background: var(--putih);
+      border-radius: 16px;
+      overflow-x: auto;
+      margin-top: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .tabel-rekap-canva {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0;
+      font-size: 12px;
+    }
+    .tabel-rekap-canva th {
+      background: var(--biru-utama);
+      color: #ffffff;
+      padding: 10px 6px;
+      font-weight: bold;
+      border: none;
+      line-height: 1.25;
+      text-align: left;
+    }
+    .tabel-rekap-canva td {
+      padding: 10px 6px;
+      border-bottom: 1px solid #eef2f6;
+      border-left: none;
+      border-right: none;
+      vertical-align: middle;
+    }
+    .tabel-rekap-canva tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .pil-status-verif {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .pil-status-verif.diterima {
+      background: var(--hijau-bg);
+      color: var(--hijau-teks);
+    }
+    .pil-status-verif.ditolak {
+      background: var(--merah-bg);
+      color: var(--merah-teks);
+    }
+    .info-tutup-biru-canva {
+      background: var(--biru-muda);
+      color: #1e293b;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .info-tutup-biru-canva .judul-info {
+      font-weight: bold;
+      color: var(--biru-utama);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .btn-tutup-buku-canva {
+      background: var(--biru-utama);
+      color: #ffffff;
+      padding: 14px;
+      border-radius: 14px;
+      margin-top: 0;
+      font-size: 14px;
+    }
+    .btn-unduh-pdf-canva {
+      background: #e6eefb;
+      color: var(--biru-utama);
+      padding: 14px;
+      border-radius: 14px;
+      margin-top: 0;
+      font-size: 14px;
+    }
+    .opsi-verif-kecil {
+      background: var(--putih);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .toolbar-tambah-pemdes {
+      background: var(--putih);
+      margin-top: -28px;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .btn-aksi-mini {
+      padding: 6px 8px;
+      font-size: 11px;
+      border-radius: 8px;
+      margin-top: 2px;
+      width: auto;
+      display: inline-block;
+    }
+    .btn-aksi-mini.edit {
+      background: var(--biru-aksen);
+      color: #ffffff;
+    }
+    .btn-aksi-mini.reset {
+      background: var(--kuning-bg);
+      color: var(--kuning-teks);
+    }
+    .btn-aksi-mini.hapus {
+      background: var(--merah-bg);
+      color: var(--merah-teks);
+    }
+
+    /* Komponen Modal / Dialog Box */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.tersembunyi {
+      display: none;
+    }
+    .modal-dialog-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--putih);
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+      overflow: hidden;
+      animation: modalMasuk 0.16s ease-out;
+    }
+    @keyframes modalMasuk {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-header {
+      background: var(--biru-utama);
+      color: var(--putih);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-header.peringatan {
+      background: var(--merah-teks);
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+    .btn-tutup-modal {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0;
+      margin-top: 0;
+      flex-shrink: 0;
+    }
+    .btn-tutup-modal:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .modal-body {
+      padding: 16px 18px 18px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .teks-peringatan-modal {
+      background: var(--merah-bg);
+      color: var(--merah-teks);
+      border: 1px solid #fca5a5;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* Komponen Umum */
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 13px;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      color: #1e293b;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+    }
+    button {
+      background: var(--biru-utama);
+      color: var(--putih);
+      border: none;
+      font-weight: bold;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: var(--biru-gelap);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    button.keluar {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    button.keluar:hover {
+      background: #cbd5e1;
+    }
+    .baris2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .hasil {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.45;
+    }
+    .sukses {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      font-weight: bold;
+    }
+    .tersembunyi {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .btn-tutup-buku-canva,
+      .btn-unduh-pdf-canva,
+      .nav-bawah-canva,
+      .opsi-verif-kecil,
+      .filter-periode-kartu,
+      .modal-backdrop {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HALAMAN 1: LOGIN -->
+  <div id="halaman-login" class="login-wrap">
+    <div class="login-hero">
+      <div class="logo-absensi" aria-label="Logo Absensi GPS">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="34" height="38" rx="6" fill="#e6eefb" stroke="#082f63" stroke-width="3"/>
+          <path d="M10 23H44" stroke="#082f63" stroke-width="3"/>
+          <circle cx="18" cy="18.5" r="1.8" fill="#082f63"/>
+          <circle cx="36" cy="18.5" r="1.8" fill="#082f63"/>
+          <path d="M17 33L21.5 37.5L29 29.5" stroke="#15803d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 44H28" stroke="#64748b" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M44 24C38.477 24 34 28.477 34 34C34 41.5 44 51 44 51C44 51 54 41.5 54 34C54 28.477 49.523 24 44 24Z" fill="#1d63ed" stroke="#ffffff" stroke-width="2"/>
+          <circle cx="44" cy="34" r="3.6" fill="#ffffff"/>
+        </svg>
+      </div>
+      <h2>Absensi Perangkat Desa</h2>
+      <p>Masuk untuk mencatat kehadiran harian Anda.</p>
+    </div>
+
+    <div class="login-kartu">
+      <label for="username">Username Login</label>
+      <input id="username" class="input-canva" placeholder="Masukkan username" />
+
+      <label for="kata-sandi">Kata Sandi</label>
+      <input id="kata-sandi" class="input-canva" type="password" placeholder="Masukkan sandi" />
+
+      <button id="btn-cek" type="button" class="btn-masuk-canva" onclick="cekKoneksiDanUser()">Masuk</button>
+
+      <button type="button" class="btn-link-sandi" onclick="bukaModalLupaSandi()">Lupa Sandi?</button>
+
+      <div id="status-koneksi" class="hasil">Absensi TERTOLAK setelah melebihi pukul 08.30 WITA.</div>
+    </div>
+
+    <div class="jam-kerja-box">
+      <div class="judul-jam">Jam Kerja (Senin–Jumat)</div>
+      <div class="isi-jam">
+        Masuk 08:00 WITA<br />
+        Pulang 15:00 WITA
+      </div>
+    </div>
+
+    <div class="footer-desa">@Pemdes Margapura 2027</div>
+  </div>
+
+  <!-- MODAL 1: LUPA SANDI -->
+  <div id="modal-lupa-sandi" class="modal-backdrop tersembunyi" role="dialog" aria-modal="true" aria-labelledby="judul-modal-lupa">
+    <div class="modal-dialog-box">
+      <div class="modal-header">
+        <h3 id="judul-modal-lupa" class="modal-title">Permintaan Lupa Sandi</h3>
+        <button type="button" class="btn-tutup-modal" aria-label="Tutup" onclick="tutupModal('modal-lupa-sandi')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 8px;font-size:12px;color:var(--abu);line-height:1.45;">
+          Kirim permintaan ke Admin agar sandi tersimpan Anda diperiksa dan dikirimkan.
+        </p>
+        <label for="lupa-username" style="margin-top:4px;">Username Akun</label>
+        <input id="lupa-username" class="input-canva" placeholder="Masukkan username yang lupa sandi" />
+
+        <label for="lupa-catatan">Catatan Tambahan (Opsional)</label>
+        <input id="lupa-catatan" class="input-canva" placeholder="Misal: Mohon kirim sandi tersimpan ke WA saya" />
+
+        <div id="lupa-sandi-pesan" class="hasil tersembunyi"></div>
+
+        <div class="baris2" style="margin-top:14px;">
+          <button type="button" style="margin-top:0;" onclick="kirimPermintaanLupaSandi()">Kirim Permintaan</button>
+          <button type="button" class="keluar" style="margin-top:0;" onclick="tutupModal('modal-lupa-sandi')">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 2: BERANDA PEMDES -->
+  <div id="halaman-pemdes" class="beranda-wrap tersembunyi">
+    <div class="beranda-header">
+      <div class="beranda-top-row">
+        <div>
+          <div class="sapaan-kecil">Selamat datang</div>
+          <h2 id="pemdes-nama" class="nama-pemdes">-</h2>
+          <div id="pemdes-jabatan" class="sub-pemdes">-</div>
+        </div>
+        <div id="pemdes-periode-badge" class="lencana-bulan">Desember 2026</div>
+      </div>
+    </div>
+
+    <div class="beranda-body">
+      <div class="kartu-progres">
+        <div class="progres-label">Progres Target Bulanan</div>
+        <div class="progres-angka-baris">
+          <div id="pemdes-progres-angka" class="progres-angka">0 / 12 kali</div>
+          <div id="pemdes-persen-badge" class="pil-persen">0% tercapai</div>
+        </div>
+        <div class="track-progres">
+          <div id="pemdes-progres-bar" class="isi-progres"></div>
+        </div>
+        <div class="catatan-target">Target 12 kali untuk perangkat desa, 8 kali untuk operator.</div>
+      </div>
+
+      <div class="aksi-utama-grid">
+        <button type="button" class="btn-aksi-gps" onclick="bukaHalamanGPS('halaman-pemdes')">Absen Masuk / Pulang</button>
+        <button type="button" class="btn-aksi-izin" onclick="bukaHalamanIzin()">Ajukan Izin / Cuti</button>
+      </div>
+
+      <div class="kartu-verif">
+        <div id="pemdes-verif-ikon" class="ikon-ceklis">✓</div>
+        <div>
+          <div class="verif-kecil">Status Verifikasi Terakhir</div>
+          <div id="pemdes-status-izin" class="verif-teks">Belum ada pengajuan</div>
+        </div>
+      </div>
+
+      <div class="kartu-peringatan-tutup">
+        <div class="judul-tutup">Peringatan Tutup Buku</div>
+        <div id="pemdes-tutup-buku" class="isi-tutup">Denda per selisih kekurangan ditetapkan pada tanggal terakhir bulan berjalan, segera lengkapi kehadiranmu</div>
+      </div>
+
+      <div class="ringkasan-header-row">
+        <h3 class="judul-ringkasan">Ringkasan Bulan Ini</h3>
+        <button type="button" class="btn-ubah-sandi-kecil" onclick="bukaModalUbahSandi()">Edit Sandi</button>
+      </div>
+
+      <div class="ringkasan-kompak">
+        <div class="ringkasan-grid">
+          <div class="kotak-stat">
+            <div id="pemdes-stat-hadir" class="angka-stat">0</div>
+            <div class="label-stat">Hadir</div>
+          </div>
+          <div class="kotak-stat">
+            <div id="pemdes-stat-izin" class="angka-stat">0</div>
+            <div class="label-stat">Izin/Cuti</div>
+          </div>
+          <div class="kotak-stat">
+            <div id="pemdes-stat-terpenuhi" class="angka-stat hijau">0</div>
+            <div class="label-stat">Terpenuhi</div>
+          </div>
+          <div class="kotak-stat kurang-box">
+            <div id="pemdes-stat-kurang" class="angka-stat merah">0</div>
+            <div class="label-stat">Kurang</div>
+          </div>
+        </div>
+        <div class="baris-denda-ringkas">
+          <span style="color:var(--abu);">Denda (Rp80.000/kurang)</span>
+          <span id="pemdes-stat-denda" class="sub-denda">Estimasi denda Rp0</span>
+        </div>
+      </div>
+
+      <div id="pemdes-sandi-pesan" class="hasil tersembunyi"></div>
+
+      <div class="aksi-bawah-kecil">
+        <button type="button" class="keluar" onclick="muatRekapPemdes()">Segarkan Data Beranda</button>
+        <button type="button" class="keluar" onclick="mintaKonfirmasiKeluar()">Keluar</button>
+      </div>
+    </div>
+
+    <div class="nav-bawah-canva">
+      <button type="button" class="btn-nav-tab aktif" onclick="muatRekapPemdes()">Beranda</button>
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanIzin()">Izin / Cuti</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: UBAH SANDI PEMDES -->
+  <div id="modal-ubah-sandi" class="modal-backdrop tersembunyi" role="dialog" aria-modal="true" aria-labelledby="judul-modal-ubah-sandi">
+    <div class="modal-dialog-box">
+      <div class="modal-header">
+        <h3 id="judul-modal-ubah-sandi" class="modal-title">Ubah Sandi Akun</h3>
+        <button type="button" class="btn-tutup-modal" aria-label="Tutup" onclick="tutupModal('modal-ubah-sandi')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="sandi-lama" style="margin-top:0;">Sandi Saat Ini</label>
+        <input id="sandi-lama" class="input-canva" type="password" placeholder="Masukkan sandi saat ini" />
+
+        <label for="sandi-baru">Sandi Baru</label>
+        <input id="sandi-baru" class="input-canva" type="password" placeholder="Minimal 4 karakter" />
+
+        <label for="sandi-baru-konfirmasi">Ulangi Sandi Baru</label>
+        <input id="sandi-baru-konfirmasi" class="input-canva" type="password" placeholder="Ketik ulang sandi baru" />
+
+        <div id="modal-sandi-pesan" class="hasil tersembunyi"></div>
+
+        <div class="baris2" style="margin-top:14px;">
+          <button type="button" style="margin-top:0;" onclick="simpanSandiPemdes()">Simpan Sandi</button>
+          <button type="button" class="keluar" style="margin-top:0;" onclick="tutupModal('modal-ubah-sandi')">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 3: ABSENSI PEMDES -->
+  <div id="halaman-gps" class="gps-wrap tersembunyi">
+    <div class="gps-header">
+      <button type="button" class="btn-kembali-bulat" aria-label="Kembali" onclick="kembaliDariGPS()">&lsaquo;</button>
+      <h2>Absensi Pemdes</h2>
+    </div>
+
+    <div class="gps-body">
+      <div class="peta-radius-box">
+        <div class="lingkaran-luar-70">
+          <span id="gps-label-70" class="label-70m">70 m</span>
+          <div class="lingkaran-dalam-35">
+            <span id="gps-label-35" class="label-35m">35 m</span>
+            <span class="titik-kantor" title="Kantor Desa"></span>
+          </div>
+          <span id="gps-titik-user" class="titik-user" title="Posisi Anda"></span>
+        </div>
+      </div>
+
+      <div class="jarak-baris">
+        <div>
+          <div class="jarak-kecil">Jarak Anda dari kantor</div>
+          <div id="gps-jarak-angka" class="jarak-besar">- meter</div>
+        </div>
+        <div id="gps-badge-radius" class="pil-status-gps">Memuat GPS...</div>
+      </div>
+
+      <div class="aturan-waktu-box">
+        <div class="judul-aturan">Aturan Waktu</div>
+        <div class="baris-waktu">Absen Masuk: 08:00–08:30 WITA</div>
+        <div class="baris-waktu">Absen Pulang: 14:45–15:15 WITA</div>
+        <div class="catatan-wajib">Wajib berada di radius kantor desa.</div>
+      </div>
+
+      <button type="button" class="btn-absen-masuk" onclick="kirimAbsensi('masuk')">Absen Masuk</button>
+      <button type="button" class="btn-absen-pulang" onclick="kirimAbsensi('pulang')">Absen Pulang</button>
+
+      <div id="gps-status" class="hasil">Membaca koordinat GPS otomatis...</div>
+
+      <div class="catatan-hari-box">
+        <div class="judul-catatan">Catatan Hari Ini</div>
+        <div class="baris-meta">
+          <span class="meta-kiri">Tanggal</span>
+          <span id="catatan-tanggal" class="meta-kanan">-</span>
+        </div>
+        <div class="baris-meta">
+          <span class="meta-kiri">Jam Masuk</span>
+          <span id="catatan-jam-masuk" class="meta-kanan">Belum absen</span>
+        </div>
+        <div class="baris-meta">
+          <span class="meta-kiri">Jam Pulang</span>
+          <span id="catatan-jam-pulang" class="meta-kanan">Belum absen</span>
+        </div>
+        <div class="baris-meta">
+          <span class="meta-kiri">Jarak</span>
+          <span id="catatan-jarak" class="meta-kanan">-</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PERINGATAN WAKTU ABSEN MASUK / PULANG -->
+  <div id="modal-peringatan-waktu" class="modal-backdrop tersembunyi" role="dialog" aria-modal="true" aria-labelledby="judul-modal-peringatan">
+    <div class="modal-dialog-box">
+      <div class="modal-header peringatan">
+        <h3 id="judul-modal-peringatan" class="modal-title">Peringatan Waktu Absensi</h3>
+        <button type="button" class="btn-tutup-modal" aria-label="Tutup" onclick="tutupModal('modal-peringatan-waktu')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="teks-peringatan-waktu" class="teks-peringatan-modal"></div>
+        <button type="button" style="margin-top:14px;" onclick="tutupModal('modal-peringatan-waktu')">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PERINGATAN KELUAR / LOGOUT / TOMBOL BACK -->
+  <div id="modal-peringatan-keluar" class="modal-backdrop tersembunyi" role="dialog" aria-modal="true" aria-labelledby="judul-modal-keluar">
+    <div class="modal-dialog-box">
+      <div class="modal-header peringatan">
+        <h3 id="judul-modal-keluar" class="modal-title">Peringatan Keluar Aplikasi</h3>
+        <button type="button" class="btn-tutup-modal" aria-label="Tutup" onclick="tutupModal('modal-peringatan-keluar')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="teks-peringatan-keluar" class="teks-peringatan-modal">
+          Apakah Anda yakin ingin keluar dari aplikasi?
+        </div>
+        <div class="baris2" style="margin-top:14px;">
+          <button type="button" style="margin-top:0;background:var(--merah-teks);" onclick="keluarAkun()">Ya, Keluar</button>
+          <button type="button" class="keluar" style="margin-top:0;" onclick="tutupModal('modal-peringatan-keluar')">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 4: PENGAJUAN IZIN & CUTI PEMDES -->
+  <div id="halaman-izin" class="izin-wrap tersembunyi">
+    <div class="izin-header">
+      <button type="button" class="btn-kembali-bulat" aria-label="Kembali" onclick="kembaliDariIzin()">&lsaquo;</button>
+      <h2>Pengajuan Izin &amp; Cuti</h2>
+    </div>
+
+    <div class="izin-body">
+      <div class="segmented-jenis" role="tablist" aria-label="Jenis Pengajuan">
+        <button id="seg-izin" type="button" class="btn-seg aktif" onclick="pilihJenisIzin('izin')">Izin</button>
+        <button id="seg-cuti" type="button" class="btn-seg" onclick="pilihJenisIzin('cuti')">Cuti</button>
+      </div>
+      <select id="izin-jenis" class="tersembunyi">
+        <option value="izin">Izin</option>
+        <option value="cuti">Cuti</option>
+      </select>
+
+      <div class="baris2">
+        <div>
+          <label for="izin-mulai">Tanggal Mulai</label>
+          <input id="izin-mulai" class="input-izin-canva" type="date" />
+        </div>
+        <div>
+          <label for="izin-selesai">Tanggal Selesai</label>
+          <input id="izin-selesai" class="input-izin-canva" type="date" />
+        </div>
+      </div>
+
+      <label for="izin-alasan">Alasan</label>
+      <textarea id="izin-alasan" class="input-izin-canva" rows="3" placeholder="Tuliskan alasan pengajuan"></textarea>
+
+      <button type="button" class="btn-kirim-canva" onclick="kirimPengajuanIzin()">Kirim Pengajuan</button>
+
+      <div id="izin-pesan" class="hasil tersembunyi"></div>
+
+      <div class="info-aturan-biru">
+        Izin/cuti dapat diajukan kapanpun dan dimanapun.<br /><br />
+        Izin/cuti dihitung membantu pemenuhan target setelah diterima oleh Kades atau Sekdes.
+      </div>
+
+      <div class="judul-riwayat-canva">Riwayat Pengajuan</div>
+      <div id="izin-riwayat">Memuat riwayat pengajuan...</div>
+    </div>
+
+    <div class="nav-bawah-canva">
+      <button type="button" class="btn-nav-tab" onclick="kembaliDariIzin()">Beranda</button>
+      <button type="button" class="btn-nav-tab aktif" onclick="muatRiwayatIzinPemdes()">Izin / Cuti</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN 5: ADMIN — PERSETUJUAN IZIN & CUTI -->
+  <div id="halaman-admin" class="admin-canva-wrap tersembunyi">
+    <div class="admin-canva-header">
+      <div>
+        <h2>Persetujuan Izin &amp; Cuti</h2>
+        <div id="admin-jabatan" class="sub-admin">Khusus Admin · Kades &amp; Sekdes</div>
+      </div>
+      <span id="admin-nama" class="pil-admin-putih">Admin</span>
+    </div>
+
+    <div class="admin-canva-body">
+      <div class="tiga-ringkasan">
+        <div class="kartu-tiga-stat">
+          <div id="stat-admin-menunggu" class="angka kuning">0</div>
+          <div class="label">Menunggu</div>
+        </div>
+        <div class="kartu-tiga-stat">
+          <div id="stat-admin-diterima" class="angka hijau">0</div>
+          <div class="label">Diterima</div>
+        </div>
+        <div class="kartu-tiga-stat">
+          <div id="stat-admin-ditolak" class="angka merah">0</div>
+          <div class="label">Ditolak</div>
+        </div>
+      </div>
+
+      <div class="opsi-verif-kecil">
+        <div class="baris2">
+          <div>
+            <label for="verifikator-role" style="margin-top:0;">Verifikator Aktif</label>
+            <select id="verifikator-role" class="input-catatan-canva" style="margin-top:0;">
+              <option value="kades">Kades</option>
+              <option value="sekdes">Sekdes</option>
+            </select>
+          </div>
+          <div style="display:flex; flex-direction:column; justify-content:flex-end;">
+            <button type="button" style="margin-top:0; padding:11px; border-radius:12px;" onclick="muatDaftarPengajuanAdmin()">Segarkan</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-detail" class="hasil tersembunyi"></div>
+
+      <div class="judul-seksi-canva">Menunggu Verifikasi</div>
+      <div id="admin-daftar-izin">Memuat daftar pengajuan...</div>
+
+      <div class="judul-seksi-canva">Daftar Pemdes yang Telah Diverifikasi</div>
+      <div id="admin-daftar-terverifikasi">Memuat daftar yang telah diverifikasi...</div>
+
+      <button type="button" class="keluar" onclick="mintaKonfirmasiKeluar()">Keluar</button>
+    </div>
+
+    <div class="nav-bawah-canva tiga-tab">
+      <button type="button" class="btn-nav-tab aktif" onclick="bukaHalamanAdminPersetujuan()">Persetujuan</button>
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminRekap()">Rekap</button>
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPemdes()">Pemdes</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN 6: ADMIN — REKAP & TUTUP BUKU -->
+  <div id="halaman-admin-rekap" class="admin-canva-wrap tersembunyi">
+    <div class="admin-canva-header">
+      <div>
+        <h2>Rekap &amp; Tutup Buku</h2>
+        <div class="sub-admin">Khusus Admin · Kades &amp; Sekdes</div>
+      </div>
+      <span id="admin-rekap-badge" class="pil-admin-putih">Admin</span>
+    </div>
+
+    <div class="admin-canva-body">
+      <div class="filter-periode-kartu">
+        <select id="admin-periode-select" class="select-periode-canva" onchange="muatRekapAdmin()">
+          <option value="2026-12">Desember 2026</option>
+          <option value="2026-11">November 2026</option>
+          <option value="2026-10">Oktober 2026</option>
+          <option value="ALL">Semua Periode</option>
+        </select>
+        <button type="button" class="btn-tampilkan-canva" onclick="muatRekapAdmin()">Tampilkan</button>
+      </div>
+
+      <div class="tiga-ringkasan" style="margin-top:14px;">
+        <div class="kartu-tiga-stat">
+          <div id="rekap-stat-jumlah-pemdes" class="angka biru">0</div>
+          <div class="label">Perangkat Desa</div>
+        </div>
+        <div class="kartu-tiga-stat">
+          <div id="rekap-stat-memenuhi" class="angka hijau">0</div>
+          <div class="label">Memenuhi Target</div>
+        </div>
+        <div class="kartu-tiga-stat">
+          <div id="rekap-stat-total-denda" class="angka merah">Rp0</div>
+          <div class="label">Total Denda</div>
+        </div>
+      </div>
+
+      <div id="admin-rekap">Memuat rekap bulanan...</div>
+
+      <div class="info-tutup-biru-canva">
+        <div class="judul-info">Informasi Tutup Buku</div>
+        <div id="admin-info-tutup-teks">
+          Tanggal tutup buku: 31 Desember 2026 (tanggal terakhir bulan berjalan).<br />
+          <strong>Denda Rp80.000 per selisih kekurangan.</strong>
+        </div>
+      </div>
+
+      <div id="admin-rekap-pesan" class="hasil tersembunyi"></div>
+
+      <div class="baris2" style="margin-top:14px;">
+        <button type="button" class="btn-tutup-buku-canva" onclick="prosesTutupBukuAdmin()">Tutup Buku</button>
+        <button type="button" class="btn-unduh-pdf-canva" onclick="unduhRekapPDF()">Unduh Rekap (PDF)</button>
+      </div>
+
+      <button type="button" class="keluar" onclick="mintaKonfirmasiKeluar()">Keluar</button>
+    </div>
+
+    <div class="nav-bawah-canva tiga-tab">
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPersetujuan()">Persetujuan</button>
+      <button type="button" class="btn-nav-tab aktif" onclick="bukaHalamanAdminRekap()">Rekap</button>
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPemdes()">Pemdes</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN 7: ADMIN — DATABASE PEMDES & PERMINTAAN LUPA SANDI -->
+  <div id="halaman-admin-pemdes" class="admin-canva-wrap tersembunyi">
+    <div class="admin-canva-header">
+      <div>
+        <h2>Database Pemdes</h2>
+        <div class="sub-admin">Kelola Data, Sandi, Kunci 1 HP &amp; Lupa Sandi</div>
+      </div>
+      <span id="admin-pemdes-badge" class="pil-admin-putih">Admin</span>
+    </div>
+
+    <div class="admin-canva-body">
+      <div class="toolbar-tambah-pemdes">
+        <button type="button" style="margin-top:0;border-radius:12px;" onclick="bukaModalTambahPemdes()">+ Tambah Data Pemdes Baru</button>
+        <div id="admin-pemdes-pesan" class="hasil tersembunyi"></div>
+      </div>
+
+      <div class="judul-seksi-canva">Permintaan Lupa Sandi (Dari Halaman Login)</div>
+      <div id="admin-daftar-lupa-sandi">Memuat permintaan lupa sandi...</div>
+
+      <div class="judul-seksi-canva">Daftar Akun Pemdes &amp; Status Kunci Perangkat</div>
+      <div id="admin-tabel-pemdes">Memuat database pemdes...</div>
+
+      <button type="button" class="keluar" onclick="mintaKonfirmasiKeluar()">Keluar</button>
+    </div>
+
+    <div class="nav-bawah-canva tiga-tab">
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPersetujuan()">Persetujuan</button>
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminRekap()">Rekap</button>
+      <button type="button" class="btn-nav-tab aktif" onclick="bukaHalamanAdminPemdes()">Pemdes</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: TAMBAH / EDIT DATA PEMDES (SINKRON) -->
+  <div id="modal-form-pemdes" class="modal-backdrop tersembunyi" role="dialog" aria-modal="true" aria-labelledby="judul-modal-pemdes">
+    <div class="modal-dialog-box">
+      <div class="modal-header">
+        <h3 id="judul-modal-pemdes" class="modal-title">Tambah Data Pemdes Baru</h3>
+        <button type="button" class="btn-tutup-modal" aria-label="Tutup" onclick="tutupModal('modal-form-pemdes')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input id="pemdes-edit-id" type="hidden" />
+
+        <label for="pemdes-inp-nama" style="margin-top:0;">Nama Lengkap</label>
+        <input id="pemdes-inp-nama" class="input-canva" placeholder="Contoh: Rian Bagus" />
+
+        <label for="pemdes-inp-username">Username Login</label>
+        <input id="pemdes-inp-username" class="input-canva" placeholder="Contoh: rian.keu" />
+
+        <div class="baris2">
+          <div>
+            <label for="pemdes-inp-jabatan">Jabatan</label>
+            <input id="pemdes-inp-jabatan" class="input-canva" placeholder="Contoh: Kaur Keuangan" />
+          </div>
+          <div>
+            <label for="pemdes-inp-sandi">Sandi Tersimpan</label>
+            <input id="pemdes-inp-sandi" class="input-canva" value="123456" placeholder="Default: 123456" />
+          </div>
+        </div>
+
+        <div class="baris2">
+          <div>
+            <label for="pemdes-inp-role">Role</label>
+            <select id="pemdes-inp-role" class="input-canva">
+              <option value="pemdes">Pemdes</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div>
+            <label for="pemdes-inp-operator">Kategori Target</label>
+            <select id="pemdes-inp-operator" class="input-canva">
+              <option value="false">Perangkat Desa (Target 12)</option>
+              <option value="true">Operator (Target 8)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="modal-pemdes-pesan" class="hasil tersembunyi"></div>
+
+        <div class="baris2" style="margin-top:14px;">
+          <button type="button" style="margin-top:0;" onclick="simpanDataPemdesAdmin()">Simpan Data</button>
+          <button type="button" class="keluar" style="margin-top:0;" onclick="tutupModal('modal-form-pemdes')">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // URL ASLI (g lalu q): hxroygqibqreucbezwoh
+    const API_REST_URL = "https://hxroygqibqreucbezwoh.supabase.co/rest/v1/";
+    const PUBLISHABLE_KEY = "sb_publishable_CLQAgyZmCwjRgOcchasfLw_mssgO-c4";
+
+    const KANTOR_DEFAULT = { lat: 0.506457, lng: 120.960255, normal: 35, cadangan: 70 };
+    const TARIF_DENDA_DEFAULT = 80000;
+    const SANDI_DEFAULT = "123456";
+    const STORAGE_DEVICE_KEY = "pemdes_v2_device_id";
+
+    let pengaturanKantor = { ...KANTOR_DEFAULT };
+    let akunAktif = null;
+    let halamanSebelumnya = "halaman-pemdes";
+    let gpsTerakhir = null;
+    let gpsWatchId = null;
+    let daftarUsersCache = {};
+    let pengamanBackTerpasang = false;
+
+    function baseUrl() {
+      return API_REST_URL.replace(/\/+$/, "");
+    }
+
+    function headerDasar(extra = {}) {
+      return {
+        "apikey": PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${PUBLISHABLE_KEY}`,
+        "Accept": "application/json",
+        ...extra
+      };
+    }
+
+    function bukaModal(idModal) {
+      document.getElementById(idModal).classList.remove("tersembunyi");
+    }
+
+    function tutupModal(idModal) {
+      document.getElementById(idModal).classList.add("tersembunyi");
+    }
+
+    function tampilkanPeringatanWaktu(pesan) {
+      document.getElementById("teks-peringatan-waktu").textContent = pesan;
+      bukaModal("modal-peringatan-waktu");
+    }
+
+    function mintaKonfirmasiKeluar(sumber = "tombol") {
+      const teksEl = document.getElementById("teks-peringatan-keluar");
+      if (sumber === "back") {
+        teksEl.textContent = "Peringatan! Anda menekan tombol Kembali (Back). Apakah Anda ingin keluar / logout dari aplikasi?";
+      } else {
+        teksEl.textContent = "Peringatan! Apakah Anda yakin ingin keluar / logout dari aplikasi?";
+      }
+      bukaModal("modal-peringatan-keluar");
+    }
+
+    function aktifkanPengamanKeluarBackRefresh() {
+      if (!pengamanBackTerpasang) {
+        window.addEventListener("popstate", () => {
+          if (akunAktif) {
+            history.pushState({ sesiAktif: true }, "", window.location.href);
+            mintaKonfirmasiKeluar("back");
+          }
+        });
+
+        window.addEventListener("beforeunload", event => {
+          if (akunAktif) {
+            event.preventDefault();
+            event.returnValue = "Peringatan: Anda sedang login. Yakin ingin me-refresh atau keluar dari aplikasi?";
+            return event.returnValue;
+          }
+        });
+
+        pengamanBackTerpasang = true;
+      }
+      history.pushState({ sesiAktif: true }, "", window.location.href);
+    }
+
+    function getDeviceIdLokal() {
+      let devId = localStorage.getItem(STORAGE_DEVICE_KEY);
+      if (!devId) {
+        const acak = (crypto && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : `hp-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+        devId = acak;
+        localStorage.setItem(STORAGE_DEVICE_KEY, devId);
+      }
+      return devId;
+    }
+
+    function getInfoPerangkatLokal() {
+      const plat = navigator.platform || "Perangkat";
+      const ua = navigator.userAgent || "";
+      const ringkas = ua.includes("Android") ? "Android"
+        : (ua.includes("iPhone") || ua.includes("iPad") ? "iOS" : "Browser");
+      return `${ringkas} · ${plat}`;
+    }
+
+    function formatRupiah(angka) {
+      return "Rp" + Number(angka || 0).toLocaleString("id-ID");
+    }
+
+    function formatAngkaTitik(angka) {
+      return Number(angka || 0).toLocaleString("id-ID");
+    }
+
+    function formatTanggalWITA(tglIso) {
+      const targetIso = tglIso || new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
+      const [thn, bln, hri] = targetIso.split("-").map(Number);
+      const dt = new Date(Date.UTC(thn, bln - 1, hri, 8, 0, 0));
+      return new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Makassar",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(dt);
+    }
+
+    function formatRentangTanggalPendek(mulaiStr, selesaiStr) {
+      const bulanPendek = [
+        "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+        "Jul", "Agt", "Sep", "Okt", "Nov", "Des"
+      ];
+      if (!mulaiStr) return "-";
+      const [thn1, bln1, hri1] = String(mulaiStr).slice(0, 10).split("-").map(Number);
+      const label1 = `${hri1} ${bulanPendek[(bln1 || 1) - 1]} ${thn1}`;
+      if (!selesaiStr || selesaiStr === mulaiStr) return label1;
+      const [thn2, bln2, hri2] = String(selesaiStr).slice(0, 10).split("-").map(Number);
+      if (thn1 === thn2 && bln1 === bln2) {
+        return `${hri1}–${hri2} ${bulanPendek[(bln1 || 1) - 1]} ${thn1}`;
+      }
+      return `${label1} – ${hri2} ${bulanPendek[(bln2 || 1) - 1]} ${thn2}`;
+    }
+
+    function formatTanggalTutupIndo(periodeYm) {
+      const namaBulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      const ym = (periodeYm && /^\d{4}-\d{2}/.test(periodeYm))
+        ? periodeYm.slice(0, 7)
+        : new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date()).slice(0, 7);
+      const [thn, bln] = ym.split("-").map(Number);
+      const akhirHari = new Date(Date.UTC(thn, bln, 0)).getUTCDate();
+      return `${akhirHari} ${namaBulan[bln - 1]} ${thn}`;
+    }
+
+    function formatJamSingkat(jamStr) {
+      if (!jamStr) return "Belum absen";
+      const bersih = String(jamStr).trim().slice(0, 5);
+      return `${bersih} WITA`;
+    }
+
+    function formatLabelPeriode(periodeStr) {
+      const namaBulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      if (periodeStr && /^\d{4}-\d{2}/.test(periodeStr)) {
+        const [thn, bln] = periodeStr.split("-");
+        const idx = Number(bln) - 1;
+        if (idx >= 0 && idx < 12) return `${namaBulan[idx]} ${thn}`;
+      }
+      const skrg = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
+      const [thnNow, blnNow] = skrg.split("-");
+      return `${namaBulan[Number(blnNow) - 1]} ${thnNow}`;
+    }
+
+    function pilihJenisIzin(jenis) {
+      const nilai = jenis === "cuti" ? "cuti" : "izin";
+      document.getElementById("izin-jenis").value = nilai;
+      document.getElementById("seg-izin").classList.toggle("aktif", nilai === "izin");
+      document.getElementById("seg-cuti").classList.toggle("aktif", nilai === "cuti");
+    }
+
+    function hentikanPantauGPS() {
+      if (gpsWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(gpsWatchId);
+        gpsWatchId = null;
+      }
+    }
+
+    function bukaPanel(idAktif) {
+      if (idAktif !== "halaman-gps") {
+        hentikanPantauGPS();
+      }
+      [
+        "halaman-login",
+        "halaman-pemdes",
+        "halaman-admin",
+        "halaman-admin-rekap",
+        "halaman-admin-pemdes",
+        "halaman-gps",
+        "halaman-izin"
+      ].forEach(id => {
+        document.getElementById(id).classList.toggle("tersembunyi", id !== idAktif);
+      });
+    }
+
+    async function bukaHalamanAdminPersetujuan() {
+      bukaPanel("halaman-admin");
+      await muatDaftarPengajuanAdmin();
+    }
+
+    async function bukaHalamanAdminRekap() {
+      bukaPanel("halaman-admin-rekap");
+      await muatRekapAdmin();
+    }
+
+    async function bukaHalamanAdminPemdes() {
+      bukaPanel("halaman-admin-pemdes");
+      document.getElementById("admin-pemdes-pesan").classList.add("tersembunyi");
+      await muatDatabasePemdesDanLupaSandi();
+    }
+
+    function kembaliDariGPS() {
+      bukaPanel(halamanSebelumnya);
+      if (halamanSebelumnya === "halaman-pemdes") {
+        muatRekapPemdes();
+        muatStatusIzinTerakhir();
+      } else if (halamanSebelumnya === "halaman-admin") {
+        muatDaftarPengajuanAdmin();
+      } else if (halamanSebelumnya === "halaman-admin-rekap") {
+        muatRekapAdmin();
+      } else if (halamanSebelumnya === "halaman-admin-pemdes") {
+        muatDatabasePemdesDanLupaSandi();
+      }
+    }
+
+    async function kembaliDariIzin() {
+      bukaPanel("halaman-pemdes");
+      await muatRekapPemdes();
+      await muatStatusIzinTerakhir();
+    }
+
+    async function bukaHalamanGPS(asal) {
+      halamanSebelumnya = asal;
+      gpsTerakhir = null;
+      document.getElementById("gps-jarak-angka").textContent = "- meter";
+      const badge = document.getElementById("gps-badge-radius");
+      badge.textContent = "Membaca GPS...";
+      badge.classList.remove("luar");
+      document.getElementById("gps-titik-user").classList.remove("luar");
+      document.getElementById("gps-titik-user").style.transform = "translate(0px, 0px)";
+      document.getElementById("gps-status").classList.remove("sukses");
+      document.getElementById("gps-status").textContent = "Membaca koordinat dan jarak ke kantor desa secara otomatis...";
+      bukaPanel("halaman-gps");
+      await muatPengaturanKantor();
+      await muatCatatanHariIni();
+      mulaiBacaGPSOtomatis();
+    }
+
+    function bukaHalamanIzin() {
+      pilihJenisIzin(document.getElementById("izin-jenis").value || "izin");
+      document.getElementById("izin-pesan").classList.add("tersembunyi");
+      bukaPanel("halaman-izin");
+      muatRiwayatIzinPemdes();
+    }
+
+    function keluarAkun() {
+      akunAktif = null;
+      gpsTerakhir = null;
+      hentikanPantauGPS();
+      tutupModal("modal-lupa-sandi");
+      tutupModal("modal-ubah-sandi");
+      tutupModal("modal-form-pemdes");
+      tutupModal("modal-peringatan-waktu");
+      tutupModal("modal-peringatan-keluar");
+      document.getElementById("username").value = "";
+      document.getElementById("kata-sandi").value = "";
+      document.getElementById("pemdes-sandi-pesan").classList.add("tersembunyi");
+      document.getElementById("status-koneksi").textContent =
+        "Anda telah keluar. Masukkan username dan sandi, lalu klik \"Masuk\".";
+      bukaPanel("halaman-login");
+    }
+
+    /* Modal 1: Lupa Sandi */
+    function bukaModalLupaSandi() {
+      const unameLogin = document.getElementById("username").value.trim();
+      const inpLupa = document.getElementById("lupa-username");
+      if (unameLogin && !inpLupa.value.trim()) {
+        inpLupa.value = unameLogin;
+      }
+      document.getElementById("lupa-sandi-pesan").classList.add("tersembunyi");
+      bukaModal("modal-lupa-sandi");
+    }
+
+    async function kirimPermintaanLupaSandi() {
+      const uname = document.getElementById("lupa-username").value.trim();
+      const catatan = document.getElementById("lupa-catatan").value.trim() || null;
+      const pesanBox = document.getElementById("lupa-sandi-pesan");
+      pesanBox.classList.remove("tersembunyi", "sukses");
+
+      if (!uname) {
+        pesanBox.textContent = "Masukkan username akun terlebih dahulu.";
+        return;
+      }
+
+      pesanBox.textContent = "Mengirim permintaan lupa sandi ke Admin...";
+
+      try {
+        let userIdCocok = null;
+        const cekUser = await fetch(
+          `${baseUrl()}/users?username_login=eq.${encodeURIComponent(uname)}&select=id&limit=1`,
+          { method: "GET", headers: headerDasar() }
+        );
+        if (cekUser.ok) {
+          const uRows = await cekUser.json();
+          if (Array.isArray(uRows) && uRows.length > 0) {
+            userIdCocok = uRows[0].id;
+          }
+        }
+
+        const respon = await fetch(`${baseUrl()}/permintaan_lupa_sandi`, {
+          method: "POST",
+          headers: headerDasar({
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          }),
+          body: JSON.stringify({
+            user_id: userIdCocok,
+            username_login: uname,
+            catatan,
+            status: "menunggu"
+          })
+        });
+
+        if (!respon.ok) {
+          const teksRespon = await respon.text();
+          pesanBox.textContent = `Gagal mengirim permintaan (${respon.status}): ${teksRespon}`;
+          return;
+        }
+
+        pesanBox.classList.add("sukses");
+        pesanBox.textContent = `Permintaan lupa sandi untuk "${uname}" terkirim ke Admin.`;
+        document.getElementById("lupa-catatan").value = "";
+      } catch (err) {
+        pesanBox.textContent = `Kesalahan mengirim permintaan: ${err.message}`;
+      }
+    }
+
+    /* Modal 2: Ubah Sandi Pemdes */
+    function bukaModalUbahSandi() {
+      document.getElementById("sandi-lama").value = "";
+      document.getElementById("sandi-baru").value = "";
+      document.getElementById("sandi-baru-konfirmasi").value = "";
+      document.getElementById("modal-sandi-pesan").classList.add("tersembunyi");
+      bukaModal("modal-ubah-sandi");
+    }
+
+    async function simpanSandiPemdes() {
+      const pesanBox = document.getElementById("modal-sandi-pesan");
+      const halamanPesan = document.getElementById("pemdes-sandi-pesan");
+      const sandiLama = document.getElementById("sandi-lama").value;
+      const sandiBaru = document.getElementById("sandi-baru").value.trim();
+      const sandiKonf = document.getElementById("sandi-baru-konfirmasi").value.trim();
+
+      pesanBox.classList.remove("tersembunyi", "sukses");
+
+      if (!akunAktif) {
+        pesanBox.textContent = "Sesi akun tidak ditemukan.";
+        return;
+      }
+      const sandiTersimpan = akunAktif.password_login || SANDI_DEFAULT;
+      if (sandiLama !== sandiTersimpan) {
+        pesanBox.textContent = "Sandi saat ini tidak sesuai.";
+        return;
+      }
+      if (sandiBaru.length < 4) {
+        pesanBox.textContent = "Sandi baru minimal 4 karakter.";
+        return;
+      }
+      if (sandiBaru !== sandiKonf) {
+        pesanBox.textContent = "Konfirmasi sandi baru tidak sama.";
+        return;
+      }
+
+      pesanBox.textContent = "Menyimpan sandi baru...";
+
+      try {
+        const respon = await fetch(`${baseUrl()}/users?id=eq.${encodeURIComponent(akunAktif.id)}`, {
+          method: "PATCH",
+          headers: headerDasar({
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          }),
+          body: JSON.stringify({
+            password_login: sandiBaru
+          })
+        });
+
+        if (!respon.ok) {
+          const teksRespon = await respon.text();
+          pesanBox.textContent = `Gagal mengubah sandi (${respon.status}): ${teksRespon}`;
+          return;
+        }
+
+        akunAktif.password_login = sandiBaru;
+        tutupModal("modal-ubah-sandi");
+        halamanPesan.classList.remove("tersembunyi");
+        halamanPesan.classList.add("sukses");
+        halamanPesan.textContent = "Sandi berhasil diperbarui. Gunakan sandi baru ini pada login berikutnya.";
+      } catch (err) {
+        pesanBox.textContent = `Kesalahan mengubah sandi: ${err.message}`;
+      }
+    }
+
+    async function muatPengaturanKantor() {
+      try {
+        const respon = await fetch(`${baseUrl()}/pengaturan_sistem?limit=1`, {
+          method: "GET",
+          headers: headerDasar()
+        });
+        if (!respon.ok) return;
+        const rows = await respon.json();
+        if (Array.isArray(rows) && rows.length > 0) {
+          const r = rows[0];
+          pengaturanKantor = {
+            lat: Number(r.latitude_kantor ?? KANTOR_DEFAULT.lat),
+            lng: Number(r.longitude_kantor ?? KANTOR_DEFAULT.lng),
+            normal: Number(r.radius_normal_meter ?? KANTOR_DEFAULT.normal),
+            cadangan: Number(r.radius_meleset_meter ?? KANTOR_DEFAULT.cadangan)
+          };
+          document.getElementById("gps-label-35").textContent = `${pengaturanKantor.normal} m`;
+          document.getElementById("gps-label-70").textContent = `${pengaturanKantor.cadangan} m`;
+        }
+      } catch (_) {}
+    }
+
+    async function muatCatatanHariIni() {
+      const tanggalHariIni = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
+      document.getElementById("catatan-tanggal").textContent = formatTanggalWITA(tanggalHariIni);
+
+      if (!akunAktif) {
+        document.getElementById("catatan-jam-masuk").textContent = "Belum absen";
+        document.getElementById("catatan-jam-pulang").textContent = "Belum absen";
+        document.getElementById("catatan-jarak").textContent = "-";
+        return;
+      }
+
+      try {
+        const respon = await fetch(
+          `${baseUrl()}/absensi_harian?user_id=eq.${akunAktif.id}&tanggal=eq.${tanggalHariIni}&limit=1`,
+          { method: "GET", headers: headerDasar() }
+        );
+        if (!respon.ok) return;
+        const rows = await respon.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          document.getElementById("catatan-jam-masuk").textContent = "Belum absen";
+          document.getElementById("catatan-jam-pulang").textContent = "Belum absen";
+          document.getElementById("catatan-jarak").textContent = "-";
+          return;
+        }
+        const cat = rows[0];
+        document.getElementById("catatan-jam-masuk").textContent = formatJamSingkat(cat.jam_masuk);
+        document.getElementById("catatan-jam-pulang").textContent = formatJamSingkat(cat.jam_pulang);
+        document.getElementById("catatan-jarak").textContent =
+          (cat.jarak_meter !== null && cat.jarak_meter !== undefined) ? `${cat.jarak_meter} meter` : "-";
+      } catch (_) {}
+    }
+
+    function hitungJarakMeter(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function getMenitWITA() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Makassar",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).format(now).split(":");
+      return Number(parts[0]) * 60 + Number(parts[1]);
+    }
+
+    function evaluasiWaktuAbsen(jenis) {
+      const menit = getMenitWITA();
+      if (jenis === "masuk") {
+        return { diizinkan: menit >= 480 && menit <= 510, otomatisSetelahBatas: false };
+      }
+      if (jenis === "pulang") {
+        if (menit >= 885) {
+          return { diizinkan: true, otomatisSetelahBatas: menit > 915 };
+        }
+        return { diizinkan: false, otomatisSetelahBatas: false };
+      }
+      return { diizinkan: false, otomatisSetelahBatas: false };
+    }
+
+    function perbaruiVisualGPS(jarak, dalamRadius) {
+      const elJarak = document.getElementById("gps-jarak-angka");
+      const badge = document.getElementById("gps-badge-radius");
+      const titikUser = document.getElementById("gps-titik-user");
+
+      elJarak.textContent = `${jarak} meter`;
+      if (dalamRadius) {
+        badge.textContent = "Dalam radius";
+        badge.classList.remove("luar");
+        titikUser.classList.remove("luar");
+        if (jarak <= pengaturanKantor.normal) {
+          titikUser.style.transform = "translate(-28px, -24px)";
+        } else {
+          titikUser.style.transform = "translate(0px, 0px)";
+        }
+      } else {
+        badge.textContent = "Di luar radius";
+        badge.classList.add("luar");
+        titikUser.classList.add("luar");
+        titikUser.style.transform = "translate(24px, 24px)";
+      }
+    }
+
+    function terapkanPosisiGPS(pos) {
+      const el = document.getElementById("gps-status");
+      const badge = document.getElementById("gps-badge-radius");
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      const jarak = hitungJarakMeter(lat, lng, pengaturanKantor.lat, pengaturanKantor.lng);
+      const dalamRadius = jarak <= pengaturanKantor.cadangan;
+      const ketRadius = jarak <= pengaturanKantor.normal
+        ? `Dalam radius normal (${pengaturanKantor.normal} m)`
+        : (dalamRadius ? `Dalam radius cadangan (${pengaturanKantor.cadangan} m)` : "Di luar radius kantor");
+
+      gpsTerakhir = { lat, lng, jarak, dalamRadius };
+      perbaruiVisualGPS(jarak, dalamRadius);
+      if (!el.classList.contains("sukses")) {
+        el.textContent =
+          `Jarak ke Kantor Desa: ${jarak} meter\n` +
+          `Status: ${ketRadius}\n` +
+          `Koordinat Anda: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+      }
+      if (!dalamRadius) {
+        badge.textContent = "Di luar radius";
+        badge.classList.add("luar");
+      }
+    }
+
+    function tanganiErrorGPS(err) {
+      const el = document.getElementById("gps-status");
+      const badge = document.getElementById("gps-badge-radius");
+      badge.textContent = "GPS nonaktif";
+      badge.classList.add("luar");
+      if (!el.classList.contains("sukses")) {
+        el.textContent = `Gagal membaca lokasi GPS: ${err.message}\nAktifkan izin lokasi (Location) di perangkat dan peramban.`;
+      }
+    }
+
+    function mulaiBacaGPSOtomatis() {
+      hentikanPantauGPS();
+      const el = document.getElementById("gps-status");
+      if (!navigator.geolocation) {
+        el.textContent = "Peramban Anda tidak mendukung fitur GPS/geolokasi.";
+        return;
+      }
+      const opsiGPS = { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 };
+      navigator.geolocation.getCurrentPosition(terapkanPosisiGPS, tanganiErrorGPS, opsiGPS);
+      gpsWatchId = navigator.geolocation.watchPosition(terapkanPosisiGPS, tanganiErrorGPS, opsiGPS);
+    }
+
+    async function kirimAbsensi(tipe) {
+      const el = document.getElementById("gps-status");
+      el.classList.remove("sukses");
+
+      if (!akunAktif) {
+        el.textContent = "Silakan login terlebih dahulu.";
+        return;
+      }
+
+      const cekWaktu = evaluasiWaktuAbsen(tipe);
+      if (!cekWaktu.diizinkan) {
+        if (tipe === "masuk") {
+          tampilkanPeringatanWaktu('Absen Masuk DITOLAK hanya dapat dilakukan pukul 08:00–08:30 WITA');
+        } else {
+          tampilkanPeringatanWaktu('Absen Pulang DITOLAK hanya dapat dilakukan pukul 14.45 – 15.15 WITA');
+        }
+        return;
+      }
+
+      if (!gpsTerakhir || !gpsTerakhir.dalamRadius) {
+        el.textContent = `Pastikan GPS aktif dan posisi Anda berada dalam radius kantor desa (maksimal ${pengaturanKantor.cadangan} m).`;
+        return;
+      }
+
+      const tanggalHariIni = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
+      const jamSekarang = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Makassar",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).format(new Date());
+
+      const payload = tipe === "masuk"
+        ? {
+            user_id: akunAktif.id,
+            tanggal: tanggalHariIni,
+            jam_masuk: jamSekarang,
+            lat_user: gpsTerakhir.lat,
+            lng_user: gpsTerakhir.lng,
+            jarak_meter: gpsTerakhir.jarak,
+            status_hadir: true
+          }
+        : {
+            user_id: akunAktif.id,
+            tanggal: tanggalHariIni,
+            jam_pulang: jamSekarang,
+            lat_user: gpsTerakhir.lat,
+            lng_user: gpsTerakhir.lng,
+            jarak_meter: gpsTerakhir.jarak,
+            status_hadir: true
+          };
+
+      el.textContent = `Menyimpan Absen ${tipe}...`;
+
+      try {
+        const respon = await fetch(`${baseUrl()}/absensi_harian?on_conflict=user_id,tanggal`, {
+          method: "POST",
+          headers: headerDasar({
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates,return=minimal"
+          }),
+          body: JSON.stringify(payload)
+        });
+
+        if (!respon.ok) {
+          const teksRespon = await respon.text();
+          el.textContent = `Gagal menyimpan absensi (${respon.status}):\n${teksRespon}`;
+          return;
+        }
+
+        el.classList.add("sukses");
+        const ketOtomatis = (tipe === "pulang" && cekWaktu.otomatisSetelahBatas)
+          ? "\nStatus: Otomatis terverifikasi setelah pukul 15:15 WITA."
+          : "";
+        el.textContent =
+          `Absen ${tipe.toUpperCase()} berhasil disimpan!\n` +
+          `Tanggal: ${tanggalHariIni} | Jam: ${jamSekarang} WITA | Jarak: ${gpsTerakhir.jarak} m` +
+          ketOtomatis;
+
+        await muatCatatanHariIni();
+      } catch (err) {
+        el.textContent = `Kesalahan saat menyimpan absensi: ${err.message}`;
+      }
+    }
+
+    async function kirimPengajuanIzin() {
+      const jenis = document.getElementById("izin-jenis").value;
+      const mulai = document.getElementById("izin-mulai").value;
+      const selesai = document.getElementById("izin-selesai").value;
+      const alasan = document.getElementById("izin-alasan").value.trim();
+      const kotakPesan = document.getElementById("izin-pesan");
+      kotakPesan.classList.remove("tersembunyi", "sukses");
+
+      if (!mulai || !selesai || !alasan) {
+        kotakPesan.textContent = "Lengkapi tanggal mulai, tanggal selesai, dan alasan pengajuan.";
+        return;
+      }
+
+      kotakPesan.textContent = "Mengirim pengajuan...";
+
+      try {
+        const respon = await fetch(`${baseUrl()}/pengajuan_izin_cuti`, {
+          method: "POST",
+          headers: headerDasar({
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          }),
+          body: JSON.stringify({
+            user_id: akunAktif.id,
+            jenis,
+            tanggal_mulai: mulai,
+            tanggal_selesai: selesai,
+            alasan,
+            status_akhir: "menunggu"
+          })
+        });
+
+        if (!respon.ok) {
+          const teksRespon = await respon.text();
+          kotakPesan.textContent = `Gagal mengirim pengajuan (${respon.status}):\n${teksRespon}`;
+          return;
+        }
+
+        kotakPesan.classList.add("sukses");
+        kotakPesan.textContent = `Pengajuan ${jenis === "cuti" ? "Cuti" : "Izin"} berhasil dikirim dan menunggu persetujuan Kades atau Sekdes.`;
+        document.getElementById("izin-alasan").value = "";
+        await muatRiwayatIzinPemdes();
+      } catch (err) {
+        kotakPesan.textContent = `Kesalahan saat mengirim pengajuan: ${err.message}`;
+      }
+    }
+
+    async function muatStatusIzinTerakhir() {
+      const el = document.getElementById("pemdes-status-izin");
+      const ikon = document.getElementById("pemdes-verif-ikon");
+      if (!akunAktif) return;
+      try {
+        const respon = await fetch(
+          `${baseUrl()}/pengajuan_izin_cuti?user_id=eq.${akunAktif.id}&order=id.desc&limit=1`,
+          { method: "GET", headers: headerDasar() }
+        );
+        if (!respon.ok) {
+          el.textContent = `Gagal membaca status (${respon.status})`;
+          return;
+        }
+        const rows = await respon.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          el.textContent = "Belum ada pengajuan izin/cuti";
+          ikon.textContent = "i";
+          return;
+        }
+        const p = rows[0];
+        if (p.status_akhir === "diterima" || p.status_akhir === "ditolak") {
+          const ver = p.verifikator_role === "sekdes" ? "Sekdes" : "Kades";
+          el.textContent = `Pengajuan "${p.status_akhir.toUpperCase()}" oleh ${ver}`;
+          ikon.textContent = p.status_akhir === "diterima" ? "✓" : "!";
+        } else {
+          el.textContent = "Menunggu persetujuan Kades atau Sekdes";
+          ikon.textContent = "…";
+        }
+      } catch (_) {
+        el.textContent = "Belum dapat memuat status pengajuan";
+      }
+    }
+
+    async function muatRiwayatIzinPemdes() {
+      const el = document.getElementById("izin-riwayat");
+      if (!akunAktif) return;
+      el.innerHTML = `<div class="kartu-riwayat-item">Memuat riwayat pengajuan...</div>`;
+      try {
+        const respon = await fetch(
+          `${baseUrl()}/pengajuan_izin_cuti?user_id=eq.${akunAktif.id}&order=id.desc`,
+          { method: "GET", headers: headerDasar() }
+        );
+        const rows = await respon.json();
+        if (!respon.ok) {
+          el.innerHTML = `<div class="kartu-riwayat-item">Gagal memuat riwayat (${respon.status}): ${JSON.stringify(rows)}</div>`;
+          return;
+        }
+        if (!Array.isArray(rows) || rows.length === 0) {
+          el.innerHTML = `<div class="kartu-riwayat-item">Belum ada riwayat pengajuan.</div>`;
+          return;
+        }
+        el.innerHTML = rows.map(r => {
+          const isCuti = (r.jenis || "").toLowerCase() === "cuti";
+          const labelJenis = isCuti ? "Cuti" : "Izin";
+          const rentang = formatRentangTanggalPendek(r.tanggal_mulai, r.tanggal_selesai);
+          const ver = r.verifikator_role === "sekdes" ? "Sekdes" : "Kades";
+          let kelasStatus = "menunggu";
+          let teksStatus = "Menunggu";
+          if (r.status_akhir === "diterima") {
+            kelasStatus = "diterima";
+            teksStatus = `Pengajuan "DITERIMA" oleh ${ver}`;
+          } else if (r.status_akhir === "ditolak") {
+            kelasStatus = "ditolak";
+            teksStatus = `Pengajuan "DITOLAK" oleh ${ver}`;
+          }
+          return `
+            <div class="kartu-riwayat-item">
+              <div class="riwayat-top">
+                <span class="pil-jenis ${isCuti ? "cuti" : ""}">${labelJenis}</span>
+                <span class="riwayat-tanggal">${rentang}</span>
+              </div>
+              <div class="riwayat-alasan">${r.alasan || "-"}</div>
+              <div class="riwayat-status ${kelasStatus}">${teksStatus}</div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        el.innerHTML = `<div class="kartu-riwayat-item">Kesalahan memuat riwayat: ${err.message}</div>`;
+      }
+    }
+
+    function perbaruiKartuProgresDanRingkasan({ periode, target, hadir, izinCuti, terpenuhi, kurang, tarif, denda, pesanTutup }) {
+      const amanTarget = Math.max(1, Number(target || 12));
+      const amanTerpenuhi = Math.max(0, Number(terpenuhi || 0));
+      const persen = Math.min(100, Math.round((amanTerpenuhi / amanTarget) * 100));
+
+      document.getElementById("pemdes-periode-badge").textContent = formatLabelPeriode(periode);
+      document.getElementById("pemdes-progres-angka").textContent = `${amanTerpenuhi} / ${amanTarget} kali`;
+      document.getElementById("pemdes-persen-badge").textContent = `${persen}% tercapai`;
+      document.getElementById("pemdes-progres-bar").style.width = `${persen}%`;
+
+      document.getElementById("pemdes-stat-hadir").textContent = String(Number(hadir || 0));
+      document.getElementById("pemdes-stat-izin").textContent = String(Number(izinCuti || 0));
+      document.getElementById("pemdes-stat-terpenuhi").textContent = String(amanTerpenuhi);
+      document.getElementById("pemdes-stat-kurang").textContent = String(Number(kurang || 0));
+      document.getElementById("pemdes-stat-denda").textContent = `Estimasi denda ${formatRupiah(denda)}`;
+
+      if (pesanTutup) {
+        document.getElementById("pemdes-tutup-buku").textContent = pesanTutup;
+      }
+    }
+
+    async function muatRekapPemdes() {
+      if (!akunAktif) return;
+      const targetBaku = akunAktif.is_operator ? 8 : 12;
+      const tarifBaku = TARIF_DENDA_DEFAULT;
+
+      try {
+        const respon = await fetch(
+          `${baseUrl()}/rekap_bulanan?user_id=eq.${akunAktif.id}&order=periode_bulan.desc&limit=1`,
+          { method: "GET", headers: headerDasar() }
+        );
+        const rows = await respon.json();
+        if (!respon.ok) {
+          perbaruiKartuProgresDanRingkasan({
+            periode: null,
+            target: targetBaku,
+            hadir: 0,
+            izinCuti: 0,
+            terpenuhi: 0,
+            kurang: targetBaku,
+            tarif: tarifBaku,
+            denda: targetBaku * tarifBaku,
+            pesanTutup: `Gagal memuat rekap (${respon.status}). Tutup buku ditetapkan pada tanggal terakhir bulan berjalan.`
+          });
+          return;
+        }
+
+        if (!Array.isArray(rows) || rows.length === 0) {
+          perbaruiKartuProgresDanRingkasan({
+            periode: null,
+            target: targetBaku,
+            hadir: 0,
+            izinCuti: 0,
+            terpenuhi: 0,
+            kurang: targetBaku,
+            tarif: tarifBaku,
+            denda: targetBaku * tarifBaku,
+            pesanTutup: "Tutup buku dan denda Rp80.000 per selisih kekurangan ditetapkan pada tanggal terakhir bulan berjalan"
+          });
+          return;
+        }
+
+        const r = rows[0];
+        const target = r.target_bulanan ?? targetBaku;
+        const hadir = r.jumlah_hadir ?? 0;
+        const izinCuti = r.jumlah_izin_cuti_disetujui ?? 0;
+        const terpenuhi = r.total_terpenuhi ?? (hadir + izinCuti);
+        const kurang = r.selisih_kekurangan ?? Math.max(0, target - terpenuhi);
+        const tarif = r.tarif_denda ?? tarifBaku;
+        const denda = r.total_denda ?? (kurang * tarif);
+
+        perbaruiKartuProgresDanRingkasan({
+          periode: r.periode_bulan,
+          target,
+          hadir,
+          izinCuti,
+          terpenuhi,
+          kurang,
+          tarif,
+          denda,
+          pesanTutup: r.pesan_peringatan || "Tutup buku dan denda Rp80.000 per selisih kekurangan ditetapkan pada tanggal terakhir bulan berjalan"
+        });
+      } catch (_) {
+        perbaruiKartuProgresDanRingkasan({
+          periode: null,
+          target: targetBaku,
+          hadir: 0,
+          izinCuti: 0,
+          terpenuhi: 0,
+          kurang: targetBaku,
+          tarif: tarifBaku,
+          denda: targetBaku * tarifBaku,
+          pesanTutup: "Tutup buku dan denda Rp80.000 per selisih kekurangan ditetapkan pada tanggal terakhir bulan berjalan"
+        });
+      }
+    }
+
+    async function muatPetaUsers() {
+      try {
+        const respon = await fetch(
+          `${baseUrl()}/users?select=id,nama_lengkap,username_login,jabatan,is_operator,role,password_login,device_id,device_info&order=id.asc`,
+          { method: "GET", headers: headerDasar() }
+        );
+        if (!respon.ok) return [];
+        const rows = await respon.json();
+        if (Array.isArray(rows)) {
+          const map = {};
+          rows.forEach(u => {
+            map[u.id] = u;
+          });
+          daftarUsersCache = map;
+          return rows;
+        }
+        return [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function muatRekapAdmin() {
+      const el = document.getElementById("admin-rekap");
+      const periodeDipilih = document.getElementById("admin-periode-select").value;
+      el.innerHTML = `<div class="hasil">Memuat rekap bulanan...</div>`;
+
+      await muatPetaUsers();
+
+      let url = `${baseUrl()}/rekap_bulanan?order=periode_bulan.desc,user_id.asc`;
+      if (periodeDipilih && periodeDipilih !== "ALL") {
+        const awalBln = `${periodeDipilih}-01`;
+        const [thn, bln] = periodeDipilih.split("-").map(Number);
+        const akhirHari = new Date(Date.UTC(thn, bln, 0)).getUTCDate();
+        const akhirBln = `${periodeDipilih}-${String(akhirHari).padStart(2, "0")}`;
+        url = `${baseUrl()}/rekap_bulanan?periode_bulan=gte.${awalBln}&periode_bulan=lte.${akhirBln}&order=user_id.asc`;
+      }
+
+      try {
+        const respon = await fetch(url, {
+          method: "GET",
+          headers: headerDasar()
+        });
+        const rows = await respon.json();
+        if (!respon.ok) {
+          el.innerHTML = `<div class="hasil">Gagal memuat rekap (${respon.status}): ${JSON.stringify(rows)}</div>`;
+          return;
+        }
+        if (!Array.isArray(rows) || rows.length === 0) {
+          document.getElementById("rekap-stat-jumlah-pemdes").textContent = "0";
+          document.getElementById("rekap-stat-memenuhi").textContent = "0";
+          document.getElementById("rekap-stat-total-denda").textContent = "Rp0";
+          el.innerHTML = `<div class="hasil">Belum ada data rekap bulanan untuk periode ini.</div>`;
+          return;
+        }
+
+        let memenuhiCount = 0;
+        let totalDendaSemua = 0;
+        rows.forEach(r => {
+          const u = daftarUsersCache[r.user_id] || {};
+          const target = r.target_bulanan ?? (u.is_operator ? 8 : 12);
+          const hadir = r.jumlah_hadir ?? 0;
+          const izinCuti = r.jumlah_izin_cuti_disetujui ?? 0;
+          const terpenuhi = r.total_terpenuhi ?? (hadir + izinCuti);
+          const kurang = r.selisih_kekurangan ?? Math.max(0, target - terpenuhi);
+          const denda = r.total_denda ?? (kurang * TARIF_DENDA_DEFAULT);
+          if (kurang <= 0) memenuhiCount += 1;
+          totalDendaSemua += Number(denda || 0);
+        });
+
+        document.getElementById("rekap-stat-jumlah-pemdes").textContent = String(rows.length);
+        document.getElementById("rekap-stat-memenuhi").textContent = String(memenuhiCount);
+        document.getElementById("rekap-stat-total-denda").textContent = formatRupiah(totalDendaSemua);
+
+        const tglTutupTeks = formatTanggalTutupIndo(periodeDipilih === "ALL" ? rows[0].periode_bulan : periodeDipilih);
+        document.getElementById("admin-info-tutup-teks").innerHTML =
+          `Tanggal tutup buku: ${tglTutupTeks} (tanggal terakhir bulan berjalan).<br />` +
+          `<strong>Denda Rp80.000 per selisih kekurangan.</strong>`;
+
+        el.innerHTML = `
+          <div class="tabel-rekap-wrap">
+            <table class="tabel-rekap-canva">
+              <thead>
+                <tr>
+                  <th>Nama &amp; Jabatan</th>
+                  <th>Target</th>
+                  <th>Hadir</th>
+                  <th>Izin/Cuti<br />Disetujui</th>
+                  <th>Total<br />Terpenuhi</th>
+                  <th>Selisih<br />Kekurangan</th>
+                  <th>Total<br />Denda</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => {
+                  const u = daftarUsersCache[r.user_id] || {};
+                  const nama = u.nama_lengkap || u.username_login || `User #${r.user_id}`;
+                  const jabatan = u.jabatan || (u.is_operator ? "Operator" : "Perangkat Desa");
+                  const target = r.target_bulanan ?? (u.is_operator ? 8 : 12);
+                  const hadir = r.jumlah_hadir ?? 0;
+                  const izinCuti = r.jumlah_izin_cuti_disetujui ?? 0;
+                  const terpenuhi = r.total_terpenuhi ?? (hadir + izinCuti);
+                  const kurang = r.selisih_kekurangan ?? Math.max(0, target - terpenuhi);
+                  const denda = r.total_denda ?? (kurang * TARIF_DENDA_DEFAULT);
+                  const warnaTerpenuhi = kurang <= 0 ? "color:#15803d;font-weight:bold;" : "font-weight:bold;";
+                  const warnaKurang = kurang > 0 ? "color:#dc2626;font-weight:bold;" : "color:#15803d;font-weight:bold;";
+                  const warnaDenda = denda > 0 ? "color:#dc2626;font-weight:bold;" : "color:#15803d;font-weight:bold;";
+                  return `
+                    <tr>
+                      <td>
+                        <div style="font-weight:bold;color:#0f172a;">${nama}</div>
+                        <div style="font-size:11px;color:#64748b;">${jabatan}</div>
+                      </td>
+                      <td>${target}</td>
+                      <td>${hadir}</td>
+                      <td>${izinCuti}</td>
+                      <td style="${warnaTerpenuhi}">${terpenuhi}</td>
+                      <td style="${warnaKurang}">${kurang}</td>
+                      <td style="${warnaDenda}">${formatAngkaTitik(denda)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } catch (err) {
+        el.innerHTML = `<div class="hasil">Kesalahan memuat rekap: ${err.message}</div>`;
+      }
+    }
+
+    async function prosesTutupBukuAdmin() {
+      const kotakPesan = document.getElementById("admin-rekap-pesan");
+      const periodeDipilih = document.getElementById("admin-periode-select").value;
+      const ym = (periodeDipilih && periodeDipilih !== "ALL")
+        ? periodeDipilih
+        : new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date()).slice(0, 7);
+      const tglAkhirBulan = `${ym}-${String(new Date(Date.UTC(Number(ym.split("-")[0]), Number(ym.split("-")[1]), 0)).getUTCDate()).padStart(2, "0")}`;
+
+      kotakPesan.classList.remove("tersembunyi", "sukses");
+      kotakPesan.textContent = `Memperbarui status tutup buku (${tglAkhirBulan})...`;
+
+      try {
+        const respon = await fetch(
+          `${baseUrl()}/rekap_bulanan?periode_bulan=eq.${ym}-01`,
+          {
+            method: "PATCH",
+            headers: headerDasar({
+              "Content-Type": "application/json",
+              "Prefer": "return=minimal"
+            }),
+            body: JSON.stringify({
+              tanggal_tutup_buku: tglAkhirBulan,
+              status_tutup_buku: "ditutup",
+              updated_at: new Date().toISOString()
+            })
+          }
+        );
+
+        if (!respon.ok) {
+          const teksErr = await respon.text();
+          kotakPesan.textContent = `Tutup buku gagal (${respon.status}): ${teksErr}`;
+          return;
+        }
+
+        kotakPesan.classList.add("sukses");
+        kotakPesan.textContent = `Tutup buku untuk periode ${formatLabelPeriode(ym)} (${tglAkhirBulan}) telah diperbarui.`;
+        await muatRekapAdmin();
+      } catch (err) {
+        kotakPesan.textContent = `Kesalahan tutup buku: ${err.message}`;
+      }
+    }
+
+    function unduhRekapPDF() {
+      window.print();
+    }
+
+    function renderDaftarTerverifikasi(rowsTerverifikasi) {
+      const elVerif = document.getElementById("admin-daftar-terverifikasi");
+      if (!Array.isArray(rowsTerverifikasi) || rowsTerverifikasi.length === 0) {
+        elVerif.innerHTML = `<div class="kartu-verif-canva">Belum ada pengajuan Pemdes yang diverifikasi.</div>`;
+        return;
+      }
+
+      elVerif.innerHTML = `
+        <div class="tabel-rekap-wrap" style="margin-top:0;">
+          <table class="tabel-rekap-canva">
+            <thead>
+              <tr>
+                <th>Nama &amp; Jabatan</th>
+                <th>Jenis</th>
+                <th>Tanggal</th>
+                <th>Alasan</th>
+                <th>Status</th>
+                <th>Verifikator</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsTerverifikasi.map(r => {
+                const u = daftarUsersCache[r.user_id] || {};
+                const namaPemohon = (u.nama_lengkap || u.username_login || `User ID ${r.user_id}`).toUpperCase();
+                const jabatanPemohon = u.jabatan || "Perangkat Desa";
+                const isCuti = String(r.jenis || "").toLowerCase() === "cuti";
+                const labelJenis = isCuti ? "Cuti" : "Izin";
+                const rentang = formatRentangTanggalPendek(r.tanggal_mulai, r.tanggal_selesai);
+                const stRaw = String(r.status_akhir || r.status || "").toLowerCase();
+                const isDiterima = ["diterima", "disetujui"].includes(stRaw);
+                const labelStatus = isDiterima ? "DITERIMA" : "DITOLAK";
+                const kelasPil = isDiterima ? "diterima" : "ditolak";
+                const verLabel = r.verifikator_role ? String(r.verifikator_role).toUpperCase() : "-";
+                const catatanHtml = r.catatan_admin
+                  ? `<div style="font-size:11px;color:#475569;margin-top:2px;">Catatan: ${r.catatan_admin}</div>`
+                  : "";
+                return `
+                  <tr>
+                    <td>
+                      <div style="font-weight:bold;color:#0f172a;">${namaPemohon}</div>
+                      <div style="font-size:11px;color:#64748b;">${jabatanPemohon}</div>
+                    </td>
+                    <td><span class="pil-jenis ${isCuti ? "cuti" : ""}">${labelJenis}</span></td>
+                    <td style="white-space:nowrap;font-weight:bold;">${rentang}</td>
+                    <td>
+                      <div>${r.alasan || "-"}</div>
+                      ${catatanHtml}
+                    </td>
+                    <td><span class="pil-status-verif ${kelasPil}">${labelStatus}</span></td>
+                    <td style="font-weight:bold;">${verLabel}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function muatDaftarPengajuanAdmin() {
+      const el = document.getElementById("admin-daftar-izin");
+      const elVerif = document.getElementById("admin-daftar-terverifikasi");
+      el.innerHTML = `<div class="kartu-verif-canva">Memuat daftar pengajuan...</div>`;
+      elVerif.innerHTML = `<div class="kartu-verif-canva">Memuat daftar yang telah diverifikasi...</div>`;
+
+      await muatPetaUsers();
+
+      try {
+        const respon = await fetch(`${baseUrl()}/pengajuan_izin_cuti?order=id.desc`, {
+          method: "GET",
+          headers: headerDasar()
+        });
+        const rows = await respon.json();
+        if (!respon.ok) {
+          el.innerHTML = `<div class="kartu-verif-canva">Gagal memuat pengajuan (${respon.status}): ${JSON.stringify(rows)}</div>`;
+          elVerif.innerHTML = `<div class="kartu-verif-canva">Gagal memuat daftar terverifikasi.</div>`;
+          return;
+        }
+        if (!Array.isArray(rows) || rows.length === 0) {
+          document.getElementById("stat-admin-menunggu").textContent = "0";
+          document.getElementById("stat-admin-diterima").textContent = "0";
+          document.getElementById("stat-admin-ditolak").textContent = "0";
+          el.innerHTML = `<div class="kartu-verif-canva">Tidak ada pengajuan yang menunggu verifikasi.</div>`;
+          renderDaftarTerverifikasi([]);
+          return;
+        }
+
+        let countMenunggu = 0;
+        let countDiterima = 0;
+        let countDitolak = 0;
+        const rowsMenunggu = [];
+        const rowsTerverifikasi = [];
+
+        rows.forEach(r => {
+          const stRaw = String(r.status_akhir || r.status || "menunggu").toLowerCase();
+          if (["diterima", "disetujui"].includes(stRaw)) {
+            countDiterima += 1;
+            rowsTerverifikasi.push(r);
+          } else if (["ditolak", "rejected"].includes(stRaw)) {
+            countDitolak += 1;
+            rowsTerverifikasi.push(r);
+          } else {
+            countMenunggu += 1;
+            rowsMenunggu.push(r);
+          }
+        });
+
+        document.getElementById("stat-admin-menunggu").textContent = String(countMenunggu);
+        document.getElementById("stat-admin-diterima").textContent = String(countDiterima);
+        document.getElementById("stat-admin-ditolak").textContent = String(countDitolak);
+
+        renderDaftarTerverifikasi(rowsTerverifikasi);
+
+        if (rowsMenunggu.length === 0) {
+          el.innerHTML = `<div class="kartu-verif-canva">Semua pengajuan telah diverifikasi. Tidak ada antrean menunggu.</div>`;
+          return;
+        }
+
+        el.innerHTML = rowsMenunggu.map(r => {
+          const u = daftarUsersCache[r.user_id] || {};
+          const namaPemohon = (u.nama_lengkap || u.username_login || `User ID ${r.user_id}`).toUpperCase();
+          const jabatanPemohon = u.jabatan || "Perangkat Desa";
+          const isCuti = String(r.jenis || "").toLowerCase() === "cuti";
+          const labelJenis = isCuti ? "Cuti" : "Izin";
+          const rentang = formatRentangTanggalPendek(r.tanggal_mulai, r.tanggal_selesai);
+
+          return `
+            <div class="kartu-verif-canva">
+              <div class="verif-baris-atas">
+                <div>
+                  <div class="nama-pemohon">${namaPemohon}</div>
+                  <div class="jabatan-pemohon">${jabatanPemohon}</div>
+                </div>
+                <span class="pil-jenis ${isCuti ? "cuti" : ""}">${labelJenis}</span>
+              </div>
+              <div class="tanggal-pengajuan-tebal">${rentang}</div>
+              <div class="alasan-pengajuan-teks">Alasan: ${r.alasan || "-"}</div>
+              <div class="catatan-kedudukan-box">
+                Kades dan Sekdes memiliki kedudukan verifikator yang sama; keputusan salah satu langsung berlaku.
+              </div>
+              <input id="catatan-item-${r.id}" class="input-catatan-canva" placeholder="Catatan singkat (opsional)" value="${r.catatan_admin ? String(r.catatan_admin).replace(/"/g, "&quot;") : ""}" />
+              <div class="tombol-verif-grid">
+                <button type="button" class="btn-terima-canva" onclick="prosesVerifikasi(${r.id}, 'terima')">Terima</button>
+                <button type="button" class="btn-tolak-canva" onclick="prosesVerifikasi(${r.id}, 'tolak')">Tolak</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        el.innerHTML = `<div class="kartu-verif-canva">Kesalahan memuat pengajuan: ${err.message}</div>`;
+      }
+    }
+
+    async function prosesVerifikasi(pengajuanId, keputusan) {
+      const roleVer = document.getElementById("verifikator-role").value;
+      const inputItem = document.getElementById(`catatan-item-${pengajuanId}`);
+      const catatan = (inputItem && inputItem.value.trim()) ? inputItem.value.trim() : null;
+      const kotakDetail = document.getElementById("admin-detail");
+
+      kotakDetail.classList.remove("tersembunyi", "sukses");
+      kotakDetail.textContent = `Memproses ${keputusan.toUpperCase()} untuk pengajuan #${pengajuanId}...`;
+
+      try {
+        const respon = await fetch(`${baseUrl()}/rpc/proses_verifikasi_izin_cuti`, {
+          method: "POST",
+          headers: headerDasar({
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+          }),
+          body: JSON.stringify({
+            p_pengajuan_id: pengajuanId,
+            p_verifikator_role: roleVer,
+            p_keputusan: keputusan,
+            p_catatan: catatan
+          })
+        });
+
+        const teksRespon = await respon.text();
+        let dataHasil = teksRespon;
+        try {
+          dataHasil = teksRespon ? JSON.parse(teksRespon) : null;
+        } catch (_) {}
+
+        if (!respon.ok) {
+          kotakDetail.textContent = `Gagal memproses verifikasi (${respon.status}): ${teksRespon}`;
+          return;
+        }
+
+        const barisTerbaru = Array.isArray(dataHasil) ? dataHasil[0] : dataHasil;
+        const u = daftarUsersCache[barisTerbaru?.user_id] || {};
+        const namaPemohon = u.nama_lengkap || u.username_login || `User ID ${barisTerbaru?.user_id || pengajuanId}`;
+        const labelKeputusan = keputusan === "terima" ? "DITERIMA" : "DITOLAK";
+
+        kotakDetail.classList.add("sukses");
+        kotakDetail.textContent =
+          `VERIFIKASI BERHASIL (${labelKeputusan} oleh ${roleVer.toUpperCase()}): ${namaPemohon} (${formatRentangTanggalPendek(barisTerbaru?.tanggal_mulai, barisTerbaru?.tanggal_selesai)}) — data telah dipindahkan ke tabel Daftar Pemdes yang Telah Diverifikasi.`;
+
+        await muatDaftarPengajuanAdmin();
+      } catch (err) {
+        kotakDetail.textContent = `Kesalahan saat memproses verifikasi: ${err.message}`;
+      }
+    }
+
+    /* Modal 3: Tambah / Edit Data Pemdes (Sinkron) */
+    function bukaModalTambahPemdes() {
+      document.getElementById("pemdes-edit-id").value = "";
+      document.getElementById("judul-modal-pemdes").textContent = "Tambah Data Pemdes Baru";
+      document.getElementById("pemdes-inp-nama").value = "";
+      document.getElementById("pemdes-inp-username").value = "";
+      document.getElementById("pemdes-inp-jabatan").value = "";
+      document.getElementById("pemdes-inp-sandi").value = SANDI_DEFAULT;
+      document.getElementById("pemdes-inp-role").value = "pemdes";
+      document.getElementById("pemdes-inp-operator").value = "false";
+      document.getElementById("modal-pemdes-pesan").classList.add("tersembunyi");
+      bukaModal("modal-form-pemdes");
+    }
+
+    function isiFormEditPemdes(id) {
+      const u = daftarUsersCache[id];
+      if (!u) return;
+      document.getElementById("pemdes-edit-id").value = String(u.id);
+      document.getElementById("judul-modal-pemdes").textContent = `Edit Data Pemdes (${u.nama_lengkap || u.username_login})`;
+      document.getElementById("pemdes-inp-nama").value = u.nama_lengkap || "";
+      document.getElementById("pemdes-inp-username").value = u.username_login || "";
+      document.getElementById("pemdes-inp-jabatan").value = u.jabatan || "";
+      document.getElementById("pemdes-inp-sandi").value = u.password_login || SANDI_DEFAULT;
+      document.getElementById("pemdes-inp-role").value = u.role || "pemdes";
+      document.getElementById("pemdes-inp-operator").value = u.is_operator ? "true" : "false";
+      document.getElementById("modal-pemdes-pesan").classList.add("tersembunyi");
+      bukaModal("modal-form-pemdes");
+    }
+
+    async function simpanDataPemdesAdmin() {
+      const pesanBox = document.getElementById("modal-pemdes-pesan");
+      const halamanPesan = document.getElementById("admin-pemdes-pesan");
+      const editId = document.getElementById("pemdes-edit-id").value.trim();
+      const nama = document.getElementById("pemdes-inp-nama").value.trim();
+      const uname = document.getElementById("pemdes-inp-username").value.trim();
+      const jabatan = document.getElementById("pemdes-inp-jabatan").value.trim();
+      const sandi = document.getElementById("pemdes-inp-sandi").value.trim() || SANDI_DEFAULT;
+      const role = document.getElementById("pemdes-inp-role").value;
+      const isOperator = document.getElementById("pemdes-inp-operator").value === "true";
+
+      pesanBox.classList.remove("tersembunyi", "sukses");
+
+      if (!nama || !uname || !jabatan) {
+        pesanBox.textContent = "Lengkapi Nama Lengkap, Username Login, dan Jabatan.";
+        return;
+      }
+
+      pesanBox.textContent = "Menyimpan data ke Supabase...";
+
+      const payload = {
+        nama_lengkap: nama,
+        username_login: uname,
+        jabatan,
+        password_login: sandi,
+        role,
+        is_operator: isOperator
+      };
+
+      try {
+        const url = editId ? `${baseUrl()}/users?id=eq.${encodeURIComponent(editId)}` : `${baseUrl()}/users`;
+        const method = editId ? "PATCH" : "POST";
+        const respon = await fetch(url, {
+          method,
+          headers: headerDasar({
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          }),
+          body: JSON.stringify(payload)
+        });
+
+        if (!respon.ok) {
+          const teksRespon = await respon.text();
+          pesanBox.textContent = `Gagal menyimpan data (${respon.status}): ${teksRespon}`;
+          return;
+        }
+
+        tutupModal("modal-form-pemdes");
+        halamanPesan.classList.remove("tersembunyi");
+        halamanPesan.classList.add("sukses");
+        halamanPesan.textContent = editId
+          ? `Data "${nama}" berhasil diperbarui.`
+          : `Akun "${nama}" berhasil ditambahkan dengan sandi "${sandi}".`;
+        await muatDatabasePemdesDanLupaSandi();
+      } catch (err) {
+        pesanBox.textContent = `Kesalahan menyimpan data: ${err.message}`;
+      }
+    }
+
+    async function resetPerangkatPemdes(id) {
+      const u = daftarUsersCache[id];
+      const pesanBox = document.getElementById("admin-pemdes-pesan");
+      pesanBox.classList.remove("tersembunyi", "sukses");
+      if (!confirm(`Reset kunci perangkat (HP) untuk "${u?.nama_lengkap || id}" agar bisa login di HP baru?`)) return;
+
+      try {
+        const respon = await fetch(`${baseUrl()}/users?id=eq.${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: headerDasar({
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          }),
+          body: JSON.stringify({
+            device_id: null,
+            device_info: null,
+            device_terdaftar_at: null
+          })
+        });
+        if (!respon.ok) {
+          pesanBox.textContent = `Gagal mereset perangkat (${respon.status}): ${await respon.text()}`;
+          return;
+        }
+        pesanBox.classList.add("sukses");
+        pesanBox.textContent = `Kunci perangkat untuk "${u?.nama_lengkap || id}" berhasil dibuka.`;
+        await muatDatabasePemdesDanLupaSandi();
+      } catch (err) {
+        pesanBox.textContent = `Kesalahan mereset perangkat: ${err.message}`;
+      }
+    }
+
+    async function hapusDataPemdes(id) {
+      const u = daftarUsersCache[id];
+      const pesanBox = document.getElementById("admin-pemdes-pesan");
+      pesanBox.classList.remove("tersembunyi", "sukses");
+      if (akunAktif && Number(akunAktif.id) === Number(id)) {
+        pesanBox.textContent = "Akun Admin yang sedang login tidak dapat dihapus.";
+        return;
+      }
+      if (!confirm(`Hapus permanen data "${u?.nama_lengkap || id}" dari database?`)) return;
+
+      try {
+        const respon = await fetch(`${baseUrl()}/users?id=eq.${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: headerDasar({ "Prefer": "return=minimal" })
+        });
+        if (!respon.ok) {
+          pesanBox.textContent = `Gagal menghapus data (${respon.status}): ${await respon.text()}`;
+          return;
+        }
+        pesanBox.classList.add("sukses");
+        pesanBox.textContent = `Data "${u?.nama_lengkap || id}" berhasil dihapus.`;
+        await muatDatabasePemdesDanLupaSandi();
+      } catch (err) {
+        pesanBox.textContent = `Kesalahan menghapus data: ${err.message}`;
+      }
+    }
+
+    async function selesaikanPermintaanLupaSandi(reqId) {
+      const kartuEl = document.getElementById(`lupa-item-${reqId}`);
+      try {
+        const respon = await fetch(`${baseUrl()}/permintaan_lupa_sandi?id=eq.${encodeURIComponent(reqId)}`, {
+          method: "PATCH",
+          headers: headerDasar({
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          }),
+          body: JSON.stringify({
+            status: "selesai",
+            updated_at: new Date().toISOString()
+          })
+        });
+        if (respon.ok) {
+          if (kartuEl) kartuEl.remove();
+          await muatDatabasePemdesDanLupaSandi();
+        }
+      } catch (_) {}
+    }
+
+    async function muatDatabasePemdesDanLupaSandi() {
+      const elLupa = document.getElementById("admin-daftar-lupa-sandi");
+      const elTabel = document.getElementById("admin-tabel-pemdes");
+
+      const users = await muatPetaUsers();
+      const mapByUname = {};
+      users.forEach(u => {
+        if (u.username_login) mapByUname[String(u.username_login).toLowerCase()] = u;
+      });
+
+      try {
+        const resLupa = await fetch(`${baseUrl()}/permintaan_lupa_sandi?status=neq.selesai&order=id.desc`, {
+          method: "GET",
+          headers: headerDasar()
+        });
+        const lupaRows = resLupa.ok ? await resLupa.json() : [];
+        if (!Array.isArray(lupaRows) || lupaRows.length === 0) {
+          elLupa.innerHTML = `<div class="kartu-verif-canva">Tidak ada permintaan lupa sandi yang menunggu.</div>`;
+        } else {
+          elLupa.innerHTML = lupaRows.map(item => {
+            const u = daftarUsersCache[item.user_id] || mapByUname[String(item.username_login || "").toLowerCase()] || {};
+            const sandiSimpan = u.password_login || SANDI_DEFAULT;
+            const namaAsli = u.nama_lengkap || item.username_login;
+            return `
+              <div id="lupa-item-${item.id}" class="kartu-verif-canva">
+                <div class="verif-baris-atas">
+                  <div>
+                    <div class="nama-pemohon">${namaAsli} (${item.username_login})</div>
+                    <div class="jabatan-pemohon">${u.jabatan || "Akun Pemdes"}</div>
+                  </div>
+                  <span class="pil-status-verif" style="background:var(--kuning-bg);color:var(--kuning-teks);">MENUNGGU</span>
+                </div>
+                <div style="margin-top:8px;font-size:13px;color:var(--biru-utama);font-weight:bold;">
+                  Sandi Tersimpan: <span style="background:#e6eefb;padding:2px 8px;border-radius:6px;">${sandiSimpan}</span>
+                </div>
+                ${item.catatan ? `<div class="alasan-pengajuan-teks">Catatan: ${item.catatan}</div>` : ""}
+                <button type="button" class="btn-aksi-mini edit" style="margin-top:10px;" onclick="selesaikanPermintaanLupaSandi(${item.id})">Tandai Terkirim / Selesai</button>
+              </div>
+            `;
+          }).join("");
+        }
+      } catch (err) {
+        elLupa.innerHTML = `<div class="kartu-verif-canva">Gagal memuat permintaan lupa sandi: ${err.message}</div>`;
+      }
+
+      if (!users || users.length === 0) {
+        elTabel.innerHTML = `<div class="kartu-verif-canva">Belum ada data pada tabel users.</div>`;
+        return;
+      }
+
+      elTabel.innerHTML = `
+        <div class="tabel-rekap-wrap" style="margin-top:0;">
+          <table class="tabel-rekap-canva">
+            <thead>
+              <tr>
+                <th>Nama, Jabatan &amp; User</th>
+                <th>Sandi</th>
+                <th>Kunci HP</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${users.map(u => {
+                const targetLabel = u.is_operator ? "Op (8)" : "Pemdes (12)";
+                const terkunci = Boolean(u.device_id);
+                const statusHpHtml = terkunci
+                  ? `<span class="pil-status-verif diterima" title="${u.device_info || ""}">Terkunci 1 HP</span>`
+                  : `<span class="pil-status-verif" style="background:#e2e8f0;color:#475569;">Belum Terkunci</span>`;
+                return `
+                  <tr>
+                    <td>
+                      <div style="font-weight:bold;color:#0f172a;">${u.nama_lengkap || "-"}</div>
+                      <div style="font-size:11px;color:#64748b;">${u.jabatan || "-"} · ${targetLabel}</div>
+                      <div style="font-size:11px;color:var(--biru-aksen);">@${u.username_login} (${u.role})</div>
+                    </td>
+                    <td style="font-weight:bold;">${u.password_login || SANDI_DEFAULT}</td>
+                    <td>${statusHpHtml}</td>
+                    <td style="white-space:nowrap;">
+                      <button type="button" class="btn-aksi-mini edit" onclick="isiFormEditPemdes(${u.id})">Edit</button>
+                      ${terkunci ? `<button type="button" class="btn-aksi-mini reset" onclick="resetPerangkatPemdes(${u.id})">Reset HP</button>` : ""}
+                      <button type="button" class="btn-aksi-mini hapus" onclick="hapusDataPemdes(${u.id})">Hapus</button>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function cekKoneksiDanUser() {
+      const kotakHasil = document.getElementById("status-koneksi");
+      const btn = document.getElementById("btn-cek");
+      const uname = document.getElementById("username").value.trim();
+      const sandiInput = document.getElementById("kata-sandi").value.trim();
+
+      if (!uname) {
+        kotakHasil.textContent = "Silakan isi Username Login terlebih dahulu.";
+        return;
+      }
+      if (!sandiInput) {
+        kotakHasil.textContent = "Silakan isi Kata Sandi terlebih dahulu (sandi default awal: 123456).";
+        return;
+      }
+
+      btn.disabled = true;
+      kotakHasil.textContent = "Memeriksa akun & perangkat di Supabase...";
+
+      try {
+        const endpoint = `${baseUrl()}/users?username_login=eq.${encodeURIComponent(uname)}&select=*`;
+        const respon = await fetch(endpoint, {
+          method: "GET",
+          headers: headerDasar()
+        });
+
+        const teksRespon = await respon.text();
+        let data;
+        try {
+          data = JSON.parse(teksRespon);
+        } catch (_) {
+          data = teksRespon;
+        }
+
+        if (!respon.ok) {
+          kotakHasil.textContent =
+            `Respon Supabase (${respon.status}):\n` +
+            (typeof data === "string" ? data : JSON.stringify(data, null, 2));
+          return;
+        }
+
+        if (!Array.isArray(data) || data.length === 0) {
+          kotakHasil.textContent =
+            `Username "${uname}" tidak ditemukan pada tabel users.`;
+          return;
+        }
+
+        const userRow = data[0];
+        const sandiBenar = userRow.password_login || SANDI_DEFAULT;
+
+        if (sandiInput !== sandiBenar) {
+          kotakHasil.textContent =
+            `Kata sandi salah untuk username "${uname}". Klik "Lupa Sandi?" jika membutuhkan bantuan Admin.`;
+          return;
+        }
+
+        const deviceIdLokal = getDeviceIdLokal();
+        if (userRow.role !== "admin") {
+          if (userRow.device_id && userRow.device_id !== deviceIdLokal) {
+            kotakHasil.textContent =
+              `Login ditolak: Akun "${userRow.nama_lengkap || uname}" sudah dikunci pada HP lain (${userRow.device_info || "perangkat terdaftar"}). Hanya HP tersebut yang dapat login.`;
+            return;
+          }
+          if (!userRow.device_id) {
+            const infoHp = getInfoPerangkatLokal();
+            const patchDev = await fetch(`${baseUrl()}/users?id=eq.${encodeURIComponent(userRow.id)}`, {
+              method: "PATCH",
+              headers: headerDasar({
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal"
+              }),
+              body: JSON.stringify({
+                device_id: deviceIdLokal,
+                device_info: infoHp,
+                device_terdaftar_at: new Date().toISOString()
+              })
+            });
+            if (!patchDev.ok) {
+              kotakHasil.textContent =
+                `Gagal mengunci perangkat HP (${patchDev.status}): ${await patchDev.text()}`;
+              return;
+            }
+            userRow.device_id = deviceIdLokal;
+            userRow.device_info = infoHp;
+          }
+        }
+
+        akunAktif = userRow;
+        aktifkanPengamanKeluarBackRefresh();
+
+        if (akunAktif.role === "admin") {
+          const namaAdmin = akunAktif.nama_lengkap || akunAktif.username_login || "Admin";
+          document.getElementById("admin-nama").textContent = namaAdmin;
+          document.getElementById("admin-rekap-badge").textContent = namaAdmin;
+          document.getElementById("admin-pemdes-badge").textContent = namaAdmin;
+          document.getElementById("admin-jabatan").textContent =
+            `Khusus Admin · ${akunAktif.jabatan || "Kades & Sekdes"}`;
+          document.getElementById("admin-detail").classList.add("tersembunyi");
+          document.getElementById("verifikator-role").value =
+            (akunAktif.jabatan && akunAktif.jabatan.toUpperCase().includes("SEKDES")) ? "sekdes" : "kades";
+          bukaPanel("halaman-admin");
+          await muatDaftarPengajuanAdmin();
+        } else {
+          const targetBulanan = akunAktif.is_operator ? 8 : 12;
+          document.getElementById("pemdes-nama").textContent = akunAktif.nama_lengkap || akunAktif.username_login;
+          document.getElementById("pemdes-jabatan").textContent =
+            `${akunAktif.jabatan || "Perangkat Desa"} · Target ${targetBulanan} Kali`;
+          bukaPanel("halaman-pemdes");
+          await muatRekapPemdes();
+          await muatStatusIzinTerakhir();
+        }
+      } catch (err) {
+        kotakHasil.textContent = `Kesalahan saat menghubungi Supabase: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
